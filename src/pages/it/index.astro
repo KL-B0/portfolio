@@ -1,64 +1,59 @@
 ---
-import { SITE } from "@/config";
-
-import Base from "@/layouts/Base.astro";
-import Footer from "@/components/Footer.astro";
+import IconBrainCircuit from "@/assets/icons/IconBrainCircuit.svg";
+import IconContainer from "@/assets/icons/IconContainer.svg";
+import IconDatabase from "@/assets/icons/IconDatabase.svg";
+import IconGamepad2 from "@/assets/icons/IconGamepad2.svg";
+import IconLayoutTemplate from "@/assets/icons/IconLayoutTemplate.svg";
+import IconUsers from "@/assets/icons/IconUsers.svg";
+import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
 import ScrollUp from "@/components/ScrollUp.astro";
-
 import Section from "@/components/Section.astro";
 import SocialsDesktop from "@/components/SocialsDesktop.astro";
-
 import Skill from "@/components/Skill.astro";
 import LeftMilestone from "@/components/milestone/LeftMilestone.astro";
 import RightMilestone from "@/components/milestone/RightMilestone.astro";
-import LinkButton from "@/components/LinkButton.astro";
 import ProjectCard from "@/components/ProjectCard.astro";
-import { getCollection } from "astro:content";
+import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { getSortedProjects } from "@/utils/getSortedProjects";
+import config from "@/config";
 
-import getSortedProjects from "@/utils/getSortedProjects";
+const { site } = config;
 
-const featuredProjects = await getCollection(
-  "projects",
-  ({ data, id }) => data.featured && id.startsWith("it/")
-);
-const sortedFeaturedProjects = getSortedProjects(featuredProjects);
+const projects = await getSortedProjects("it");
+const featuredProjects = projects.filter(({ data }) => data.featured);
 ---
 
-<Base>
+<Layout>
   <Header />
   <main id="main-content" class="mx-6 flex flex-col items-center sm:mx-24">
     <SocialsDesktop />
     <section class="flex min-h-screen flex-col justify-center">
       <div class="mb-24 sm:mb-60">
-        <p
-          class="mb-4 text-center text-xl font-light  sm:mb-5 sm:text-2xl"
-        >
+        <p class="mb-4 text-center text-xl font-light text-accent sm:mb-5 sm:text-2xl">
           Salve, sono
         </p>
-        <h1
-          class="mb-5 text-center text-4xl font-semibold  sm:mb-8 sm:text-6xl"
-        >
-          {SITE.author}
+        <h1 class="mb-5 text-center text-4xl font-semibold text-foreground sm:mb-8 sm:text-6xl">
+          {site.author}
         </h1>
-        <p class="text-center text-lg  sm:text-2xl">
+        <p class="text-center text-lg text-foreground sm:text-2xl">
           Progetto e sviluppo prodotti e servizi digitali
         </p>
       </div>
     </section>
     <Section title="Ciao, sono Lorenzo">
       <div class="max-w-4xl sm:ml-12">
-        <p
-          class="mb-4 text-center text-lg  sm:mb-6 sm:text-left sm:text-xl"
-        >
+        <p class="mb-4 text-center text-lg text-foreground sm:mb-6 sm:text-left sm:text-xl">
           Ho iniziato a programmare quando ero ancora alle medie. Ho imparato lo
-          sviluppo web e le reti durante la scuola superiore, padroneggiando <b
-            >Django</b
-          > e <b>Bootstrap</b>.<br /><br />
+          sviluppo web e le reti durante la scuola superiore, padroneggiando{" "}
+          <b>Django</b> e <b>Bootstrap</b>.<br />
+          <br />
           Ad oggi, sono iscritto a un <b>corso universitario</b>, dove sto
-          espandendo la mia conoscenza dell'I.A. e diventando un data scientist.<br
-          /><br />
+          espandendo la mia conoscenza dell'I.A. e diventando un data scientist.
+          <br />
+          <br />
           Sono curioso, capace del lavoro di squadra e volenteroso di migliorare
           attraverso le mie esperienze.
         </p>
@@ -69,45 +64,49 @@ const sortedFeaturedProjects = getSortedProjects(featuredProjects);
         <Skill
           id="artificial_intelligence"
           name="Intelligenza Artificiale"
-          icon="lucide:brain-circuit"
+          icon={IconBrainCircuit}
           items={["Python", "PyTorch", "Transformers", "RDF & OWL", "SKLearn"]}
         />
         <Skill
           id="management"
           name="Gestione"
-          icon="lucide:users"
-          items={["Project Management", "Agile & Scrum", "Innovation", "Finance", "Strategy"]}
+          icon={IconUsers}
+          items={[
+            "Project Management",
+            "Agile & Scrum",
+            "Innovation",
+            "Finance",
+            "Strategy",
+          ]}
         />
         <Skill
           id="dev_ops"
           name="DevOps"
-          icon="lucide:container"
+          icon={IconContainer}
           items={["GitHub", "GitLab", "Git", "Docker"]}
         />
         <Skill
           id="backend"
           name="Back-end"
-          icon="lucide:database"
+          icon={IconDatabase}
           items={["Django", "Python", "Java", "SQL", "Linux"]}
         />
         <Skill
           id="frontend"
           name="Front-end"
-          icon="lucide:layout-template"
+          icon={IconLayoutTemplate}
           items={["HTML", "CSS", "JavaScript", "TailwindCSS", "TypeScript"]}
         />
         <Skill
           id="gamedev"
           name="Game Dev"
-          icon="lucide:gamepad-2"
+          icon={IconGamepad2}
           items={["Pygame", "Godot", "C++"]}
         />
       </div>
     </Section>
     <Section title="Percorso">
-      <div
-        class="grid w-full max-w-xs grid-cols-journey gap-4 xl:max-w-2xl xl:grid-cols-journey-md"
-      >
+      <div class="grid w-full max-w-xs grid-cols-journey gap-4 xl:max-w-2xl xl:grid-cols-journey-md">
         <LeftMilestone
           title="Tecnico Informatico"
           location="ITT Ettore Molinari"
@@ -137,23 +136,10 @@ const sortedFeaturedProjects = getSortedProjects(featuredProjects);
       </div>
     </Section>
     <Section title="Progetti in evidenza">
-      <div
-        class="mb-6 grid w-full max-w-xs grid-cols-1 gap-4 sm:mb-8 xl:max-w-3xl xl:grid-cols-2 2xl:max-w-6xl 2xl:grid-cols-3"
-      >
-        {
-          sortedFeaturedProjects.map(({ collection, data, slug }) => (
-            <ProjectCard
-              href={getRelativeLocaleUrl(
-                "it",
-                `${collection}/${slug.slice(3)}`
-              )}
-              title={data.title}
-              description={data.description}
-              tags={data.tags}
-              date={data.releaseDate}
-            />
-          ))
-        }
+      <div class="mb-6 grid w-full max-w-xs grid-cols-1 gap-4 sm:mb-8 xl:max-w-3xl xl:grid-cols-2 2xl:max-w-6xl 2xl:grid-cols-3">
+        {featuredProjects.map(project => (
+          <ProjectCard {...project} />
+        ))}
       </div>
       <LinkButton
         text="Scopri altri progetti"
@@ -162,18 +148,16 @@ const sortedFeaturedProjects = getSortedProjects(featuredProjects);
       />
     </Section>
     <Section title="Contatti">
-      <p
-        class="mb-8 text-center text-lg  sm:text-left sm:text-xl"
-      >
+      <p class="mb-8 text-center text-lg text-foreground sm:text-left sm:text-xl">
         Sei interessato a costruire qualcosa insieme?
       </p>
       <LinkButton
         text="Contattami"
-        href={`mailto:${SITE.mail}`}
+        href={`mailto:${site.mail}`}
         ariaLabel="Contattami"
       />
     </Section>
   </main>
   <Footer />
   <ScrollUp />
-</Base>
+</Layout>

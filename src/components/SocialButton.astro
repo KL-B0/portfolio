@@ -1,13 +1,13 @@
 ---
-import { Icon } from "astro-icon/components";
+import type { SvgComponent } from "astro/types";
 
-export interface Props {
+type Props = {
   href: string;
-  icon: string;
+  icon: SvgComponent;
   ariaLabel: string;
-}
+};
 
-const { href, icon, ariaLabel } = Astro.props;
+const { href, icon: Icon, ariaLabel } = Astro.props;
 ---
 
 <a
@@ -17,5 +17,5 @@ const { href, icon, ariaLabel } = Astro.props;
   rel="noopener noreferrer"
   aria-label={ariaLabel}
 >
-  <Icon name={icon} />
+  <Icon class="text-foreground hover:text-accent size-6" />
 </a>

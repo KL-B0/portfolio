@@ -13,6 +13,7 @@ const projects = defineCollection({
       tags: z.array(z.string()),
       releaseDate: z.date(),
       websiteLink: z.string().optional(),
+      gitlabLink: z.string().optional(),
       githubLink: z.string().optional(),
       featured: z.boolean().optional(),
       ogImage: image().or(z.string()).optional(),
@@ -21,5 +22,5 @@ const projects = defineCollection({
 });
 
 export const collections = {
-  projects: projects,
+  projects,
 };

@@ -1,40 +1,26 @@
 ---
-import { Icon } from "astro-icon/components";
+import IconCalendarDays from "@/assets/icons/IconCalendarDays.svg";
+import IconMapPin from "@/assets/icons/IconMapPin.svg";
 
-export interface Props {
+type Props = {
   title: string;
   location: string;
   date: string;
-}
+};
 
 const { title, location, date } = Astro.props;
 ---
 
-<div class="milestone-container">
-  <h3>{title}</h3>
-  <div class="info-container">
-    <Icon class="w-5  sm:w-8" name="lucide:map-pin" />
-    <p>{location}</p>
+<div class="bg-card flex max-w-(--breakpoint-xl) flex-col gap-3 rounded-xl p-4 shadow-xl">
+  <h3 class="text-foreground mb-1 text-center text-lg font-bold sm:text-xl">
+    {title}
+  </h3>
+  <div class="flex flex-row items-center gap-2">
+    <IconMapPin class="text-foreground h-6 w-5 sm:w-8" />
+    <p class="text-foreground sm:text-lg">{location}</p>
   </div>
-  <div class="info-container">
-    <Icon class="w-5  sm:w-8" name="lucide:calendar-days" />
-    <p>{date}</p>
+  <div class="flex flex-row items-center gap-2">
+    <IconCalendarDays class="text-foreground h-6 w-5 sm:w-8" />
+    <p class="text-foreground sm:text-lg">{date}</p>
   </div>
 </div>
-
-<style>
-  @reference "tailwindcss";
-
-  .milestone-container {
-    @apply flex max-w-screen-xl flex-col gap-3 rounded-xl  p-4 shadow-xl;
-  }
-  .milestone-container h3 {
-    @apply mb-1 text-center text-lg font-bold  sm:text-xl;
-  }
-  .info-container {
-    @apply flex flex-row items-center gap-2;
-  }
-  .info-container p {
-    @apply  sm:text-lg;
-  }
-</style>

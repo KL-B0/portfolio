@@ -6,12 +6,13 @@ export interface Props {
 const { id } = Astro.props;
 ---
 
-<script async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
+<script
+  async
+  src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
 ></script>
 <script define:vars={{ id }}>
   window.dataLayer = window.dataLayer || [];
   function gtag() {
-    // eslint-disable-next-line no-undef
     dataLayer.push(arguments);
   }
   gtag("js", new Date());

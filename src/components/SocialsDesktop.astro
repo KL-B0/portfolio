@@ -1,24 +1,7 @@
 ---
-import { SOCIALS } from "@/config";
-import SocialButton from "./SocialButton.astro";
+import Socials from "./Socials.astro";
 ---
 
-<div>
-  {
-    SOCIALS.map(social => (
-      <SocialButton
-        href={social.href}
-        ariaLabel={social.linkTitle}
-        icon={social.icon}
-      />
-    ))
-  }
+<div class="mx-auto hidden h-full flex-col justify-center gap-3 sm:fixed sm:bottom-0 sm:left-10 sm:flex">
+  <Socials />
 </div>
-
-<style>
-  @reference "tailwindcss";
-
-  div {
-    @apply mx-auto hidden h-full flex-col justify-center gap-3 sm:fixed sm:bottom-0 sm:left-10 sm:flex;
-  }
-</style>

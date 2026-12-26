@@ -1,0 +1,22 @@
+---
+import type { SvgComponent } from "astro/types";
+import config from "@/config";
+import SocialButton from "./SocialButton.astro";
+
+const icons = import.meta.glob<SvgComponent>(
+  "/src/assets/icons/socials/*.svg",
+  { eager: true, import: "default" }
+);
+
+const items = config.socials.map(({ name, url, linkTitle }) => {
+  const icon = icons[`/src/assets/icons/socials/${name}.svg`];
+  if (!icon) {
+    throw new Error(`Missing icon src/assets/icons/socials/${name}.svg`);
+  }
+  return { url, linkTitle, icon };
+});
+---
+
+{items.map(({ url, linkTitle, icon }) => (
+  <SocialButton href={url} ariaLabel={linkTitle} icon={icon} />
+))}

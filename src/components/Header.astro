@@ -1,35 +1,45 @@
 ---
-import { MENU_ITEMS } from "@/config";
-import { Icon } from "astro-icon/components";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { useTranslation } from "@/utils/i18n";
+import IconLanguages from "@/assets/icons/IconLanguages.svg";
+import IconLogo from "@/assets/icons/IconLogo.svg";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
 
-const t = useTranslation(Astro.currentLocale);
-
-export interface Props {
-  activeNav?: "nav.projects";
-}
+type Props = {
+  activeNav?: "projects";
+};
 
 const { activeNav } = Astro.props;
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
 ---
 
 <header>
-  <a id="skip-to-content" href="#main-content">Skip to content</a>
-  <div class="nav-container">
-    <div class="top-nav-wrap">
+  <a
+    id="skip-to-content"
+    href="#main-content"
+    class="bg-accent text-accent-foreground absolute -top-full left-4 z-50 px-3 py-2 transition-all focus:top-4"
+  >
+    Skip to content
+  </a>
+  <div class="mx-auto flex max-w-(--breakpoint-2xl) flex-col items-center justify-between sm:flex-row">
+    <div class="relative flex w-full items-start justify-center p-4 sm:items-center sm:py-8">
       <a
-        href={Astro.currentLocale == "en"
-          ? getRelativeLocaleUrl("en", "/")
-          : getRelativeLocaleUrl("it", "/")}
-        class="logo whitespace-nowrap"
+        href={getRelativeLocaleUrl(locale, "/")}
+        class="absolute top-4 left-4 z-50 h-10 w-10 py-1 whitespace-nowrap sm:static sm:h-12 sm:w-12"
         aria-label="Navigate back to the homepage"
       >
-        <Icon class="h-full w-full " name="logo" />
+        <IconLogo class="text-accent h-full w-full" />
       </a>
 
-      <nav id="nav-menu">
+      <nav
+        id="nav-menu"
+        class="flex w-full flex-col items-center sm:ml-2 sm:flex-row sm:justify-end sm:px-4"
+      >
         <button
-          class="hamburger-menu focus-outline"
+          id="menu-btn"
+          class="focus-outline group self-end p-2 sm:hidden"
           aria-label="Open Menu"
           aria-expanded="false"
           aria-controls="menu-items"
@@ -44,77 +54,53 @@ const { activeNav } = Astro.props;
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="menu-icon"
+            class="size-6 scale-125"
           >
-            <line x1="4" x2="20" y1="12" y2="12" class="line"></line>
-            <line x1="4" x2="20" y1="6" y2="6" class="line"></line>
-            <line x1="4" x2="20" y1="18" y2="18" class="line"></line>
-            <path d="M18 6 6 18" class="close"></path>
-            <path d="m6 6 12 12" class="close"></path>
+            <g class="transition-opacity duration-75 ease-in-out group-aria-expanded:opacity-0">
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </g>
+            <g class="opacity-0 transition-opacity duration-75 ease-in-out group-aria-expanded:opacity-100">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </g>
           </svg>
         </button>
         <!-- Navigation items -->
-        <ul id="menu-items" class="hidden sm:flex">
-          {
-            MENU_ITEMS.map(item => (
-              <li>
-                {Astro.currentLocale == "en" ? (
-                  <a
-                    href={getRelativeLocaleUrl("en", item.url)}
-                    class={activeNav === item.name ? "active" : ""}
-                    aria-label={`Navigate to the ${t(item.name)} section`}
-                  >
-                    {t(item.name)}
-                  </a>
-                ) : (
-                  <a
-                    href={getRelativeLocaleUrl("it", item.url)}
-                    class={activeNav === item.name ? "active" : ""}
-                    aria-label={`Naviga alla sezione ${t(item.name)}`}
-                  >
-                    {t(item.name)}
-                  </a>
-                )}
-              </li>
-            ))
-          }
-
-          <!-- Locale toggler -->
-          <li>
+        <ul
+          id="menu-items"
+          class="mt-4 hidden w-44 grid-cols-2 gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0"
+        >
+          <li class="col-span-2 flex items-center justify-center">
             <a
-              href={Astro.currentLocale == "en"
-                ? getRelativeLocaleUrl("it", Astro.url.pathname)
-                : getRelativeLocaleUrl("en", Astro.url.pathname.slice(3))}
-              aria-label="Switch language"
-              class="focus-outline p-1"
+              href={getRelativeLocaleUrl(locale, "/projects/")}
+              class:list={[
+                "text-foreground hover:text-accent w-full px-4 py-3 text-center text-xl font-medium duration-75 sm:px-2 sm:py-1",
+                {
+                  "underline decoration-2 underline-offset-4":
+                    activeNav === "projects",
+                },
+              ]}
+              aria-label={t.nav.projectsLabel}
             >
-              <Icon
-                class=" duration-75 hover:"
-                name="lucide:languages"
-              />
+              {t.nav.projects}
             </a>
           </li>
 
-          <!-- Theme toggler -->
-          <li>
-            <button
-              id="theme-button"
-              class="focus-outline"
-              title="Toggles light & dark modes"
-              aria-label="auto"
-              aria-live="polite"
+          <!-- Locale toggler -->
+          <li class="col-span-2 flex items-center justify-center">
+            <a
+              href={
+                locale === "en"
+                  ? getRelativeLocaleUrl("it", Astro.url.pathname)
+                  : getRelativeLocaleUrl("en", Astro.url.pathname.slice(3))
+              }
+              aria-label="Switch language"
+              class="p-1"
             >
-              <Icon
-                id="sun-svg"
-                class=" duration-75 hover:"
-                name="lucide:sun"
-              />
-              <Icon
-                id="moon-svg"
-                class=" duration-75 hover:"
-                name="lucide:moon"
-              />
-            </button>
+              <IconLanguages class="text-foreground hover:text-accent size-6 duration-75" />
+            </a>
           </li>
         </ul>
       </nav>
@@ -122,89 +108,21 @@ const { activeNav } = Astro.props;
   </div>
 </header>
 
-<style>
-  @reference "tailwindcss";
-
-  #skip-to-content {
-    @apply absolute -top-full left-4 z-50  px-3 py-2  transition-all focus:top-4;
-  }
-  .nav-container {
-    @apply mx-auto flex max-w-screen-2xl flex-col items-center justify-between sm:flex-row;
-  }
-  .top-nav-wrap {
-    @apply relative flex w-full items-start justify-center p-4 sm:items-center sm:py-8;
-  }
-  .logo {
-    @apply absolute left-4 top-4 z-50 h-10 w-10 py-1 sm:static sm:h-12 sm:w-12;
-  }
-  .hamburger-menu {
-    @apply self-end p-2 sm:hidden;
-  }
-  .hamburger-menu svg {
-    @apply h-6 w-6 scale-125;
-  }
-
-  nav {
-    @apply flex w-full flex-col items-center sm:ml-2 sm:flex-row sm:justify-end sm:space-x-4 sm:px-4;
-  }
-  nav ul {
-    @apply mt-4 grid w-44 grid-cols-2 grid-rows-2 gap-x-2 gap-y-2 sm:ml-0 sm:mt-0 sm:w-auto sm:gap-x-5 sm:gap-y-0;
-  }
-  nav ul li {
-    @apply col-span-2 flex items-center justify-center;
-  }
-  nav ul li a {
-    @apply w-full px-4 py-3 text-center text-xl font-medium  duration-75 sm:my-0 sm:px-2 sm:py-1;
-  }
-  nav ul li:nth-last-child(2) a {
-    @apply w-auto;
-  }
-  nav ul li:nth-last-child(1),
-  nav ul li:nth-last-child(2) {
-    @apply col-span-1;
-  }
-  nav a.active {
-    @apply underline decoration-2 underline-offset-4;
-  }
-
-  nav button {
-    @apply p-1;
-  }
-  #theme-btn {
-    @apply p-3 sm:p-1;
-  }
-
-  .menu-icon line,
-  .menu-icon path {
-    @apply transition-opacity duration-75 ease-in-out;
-  }
-  .menu-icon .close {
-    opacity: 0;
-  }
-  .menu-icon.is-active .line {
-    @apply opacity-0;
-  }
-  .menu-icon.is-active .close {
-    @apply opacity-100;
-  }
-</style>
-
 <script>
   function toggleNav() {
     // Toggle menu
-    const menuBtn = document.querySelector(".hamburger-menu");
-    const menuIcon = document.querySelector(".menu-icon");
+    const menuBtn = document.querySelector("#menu-btn");
     const menuItems = document.querySelector("#menu-items");
 
     menuBtn?.addEventListener("click", () => {
       const menuExpanded = menuBtn.getAttribute("aria-expanded") === "true";
-      menuIcon?.classList.toggle("is-active");
       menuBtn.setAttribute("aria-expanded", menuExpanded ? "false" : "true");
       menuBtn.setAttribute(
         "aria-label",
         menuExpanded ? "Open Menu" : "Close Menu"
       );
       menuItems?.classList.toggle("hidden");
+      menuItems?.classList.toggle("grid");
     });
   }
 

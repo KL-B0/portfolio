@@ -1,35 +1,15 @@
 ---
-import { SITE, SOCIALS } from "@/config";
-import SocialButton from "./SocialButton.astro";
+import config from "@/config";
+import Socials from "./Socials.astro";
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer>
-  <div>
-    {
-      SOCIALS.map(social => (
-        <SocialButton
-          href={social.href}
-          ariaLabel={social.linkTitle}
-          icon={social.icon}
-        />
-      ))
-    }
+<footer class="bg-background flex h-24 w-full flex-col justify-center p-2 sm:h-16">
+  <div class="mx-auto mb-3 flex flex-row justify-center gap-3 sm:hidden">
+    <Socials />
   </div>
-  <p>&copy; {currentYear} {SITE.author}</p>
+  <p class="text-foreground mx-auto">
+    {`© ${currentYear} ${config.site.author}`}
+  </p>
 </footer>
-
-<style>
-  @reference "tailwindcss";
-
-  footer {
-    @apply flex h-24 w-full flex-col justify-center  p-2 sm:h-16;
-  }
-  div {
-    @apply mx-auto mb-3 flex flex-row justify-center gap-3 sm:hidden;
-  }
-  p {
-    @apply mx-auto ;
-  }
-</style>

@@ -1,16 +1,16 @@
 ---
-import { useTranslation } from "@/utils/i18n";
-import { Icon } from "astro-icon/components";
+import IconChevronUp from "@/assets/icons/IconChevronUp.svg";
+import { useTranslations } from "@/i18n";
 
-const t = useTranslation(Astro.currentLocale);
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <button
   id="scroll-top"
-  class="fixed -bottom-full right-4 rounded-xl  p-2 opacity-70 shadow-xl duration-300 ease-in-out hover:scale-110 sm:right-8"
-  aria-label={t("nav.scrollTop")}
+  class="fixed -bottom-full right-4 rounded-xl bg-card p-2 opacity-70 shadow-xl duration-300 ease-in-out hover:scale-110 sm:right-8"
+  aria-label={t.nav.scrollTop}
 >
-  <Icon class="" name="lucide:chevron-up" />
+  <IconChevronUp class="text-foreground size-6" />
 </button>
 
 <script>

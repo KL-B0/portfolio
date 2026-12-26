@@ -1,26 +1,19 @@
 ---
-export interface Props {
+type Props = {
   text: string;
   href: string;
   ariaLabel: string;
-}
+};
 
 const { text, href, ariaLabel } = Astro.props;
 ---
 
-<a href={href} aria-label={ariaLabel}>
-  <p>
+<a
+  href={href}
+  aria-label={ariaLabel}
+  class="bg-accent flex flex-col gap-3 rounded-xl px-4 py-2 shadow-xl duration-300 ease-in-out hover:scale-110"
+>
+  <p class="text-accent-foreground text-center text-lg font-semibold sm:text-left sm:text-xl">
     {text}
   </p>
 </a>
-
-<style>
-  @reference "tailwindcss";
-
-  a {
-    @apply flex flex-col gap-3 rounded-xl  px-4 py-2 shadow-xl duration-300 ease-in-out hover:scale-110;
-  }
-  p {
-    @apply text-center text-lg font-semibold  sm:text-left sm:text-xl;
-  }
-</style>

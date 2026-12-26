@@ -7,6 +7,8 @@ A pleasant presentation of my crafts and projects, built to be responsive and qu
 
 ## Requirements
 
+The project needs [Node.js](https://nodejs.org/) 26.8 or later.
+
 Use the package manager [npm](https://www.npmjs.com/package/npm) to install the project dependencies.
 
 ```bash
@@ -27,6 +29,29 @@ Use the following command to generate a production build at `./dist/`.
 npm run build
 ```
 
+## Project structure
+
+The layout follows [AstroPaper](https://github.com/satnaing/astro-paper).
+
+```bash
+/
+├── public/               # favicons
+├── src/
+│   ├── assets/icons/     # SVG icons, used as components
+│   ├── components/
+│   ├── content/projects/ # project articles, one folder per language
+│   ├── i18n/             # interface translations
+│   ├── layouts/
+│   ├── pages/
+│   ├── styles/           # Tailwind theme and typography
+│   ├── types/
+│   ├── utils/
+│   ├── config.ts
+│   └── content.config.ts
+├── portfolio.config.ts   # site details and social links
+└── astro.config.ts
+```
+
 ## Contributing
 
 Feel free to open any issue [here](https://gitlab.com/KL-B0/portfolio/-/issues).
@@ -36,13 +61,11 @@ Feel free to open any issue [here](https://gitlab.com/KL-B0/portfolio/-/issues).
 Huge thanks to the following projects, which have made mine possible:
 
 - [Astro](https://astro.build/)
-- [Astro Icon](https://www.astroicon.dev/)
 - [AstroPaper](https://astro-paper.pages.dev/)
 - [Lucide icons](https://lucide.dev/)
 - [Netlify](https://www.netlify.com/)
-- [React](https://react.dev/)
-- [resvg-js](https://github.com/yisibl/resvg-js)
 - [Satori](https://github.com/vercel/satori)
+- [sharp](https://sharp.pixelplumbing.com/)
 - [Tailwind CSS](https://tailwindcss.com/)
 
 ## License
