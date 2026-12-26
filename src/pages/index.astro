@@ -1,8 +1,7 @@
 ---
 import IconBrainCircuit from "@/assets/icons/IconBrainCircuit.svg";
+import IconCodeXml from "@/assets/icons/IconCodeXml.svg";
 import IconContainer from "@/assets/icons/IconContainer.svg";
-import IconDatabase from "@/assets/icons/IconDatabase.svg";
-import IconLayoutTemplate from "@/assets/icons/IconLayoutTemplate.svg";
 import IconUsers from "@/assets/icons/IconUsers.svg";
 import IconWaypoints from "@/assets/icons/IconWaypoints.svg";
 import IconWorkflow from "@/assets/icons/IconWorkflow.svg";
@@ -88,28 +87,22 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
           items={["BPMN", "Camunda", "REST APIs"]}
         />
         <Skill
+          id="software_development"
+          name="Software Development"
+          icon={IconCodeXml}
+          items={[
+            "Python & Django",
+            "Java & Spring",
+            "PostgreSQL",
+            "TypeScript & JavaScript",
+            "HTML & CSS",
+          ]}
+        />
+        <Skill
           id="dev_ops"
           name="DevOps"
           icon={IconContainer}
           items={["CI/CD", "Linux", "Docker", "Git", "GitHub & GitLab"]}
-        />
-        <Skill
-          id="backend"
-          name="Back-end"
-          icon={IconDatabase}
-          items={["Python", "Django", "Java", "Spring", "PostgreSQL"]}
-        />
-        <Skill
-          id="frontend"
-          name="Front-end"
-          icon={IconLayoutTemplate}
-          items={[
-            "TypeScript",
-            "JavaScript",
-            "HTML & CSS",
-            "Tailwind CSS",
-            "Astro",
-          ]}
         />
         <Skill
           id="management"
