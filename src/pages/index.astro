@@ -10,16 +10,14 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import ScrollUp from "@/components/ScrollUp.astro";
 import Section from "@/components/Section.astro";
-import SocialsDesktop from "@/components/SocialsDesktop.astro";
+import Hero from "@/components/Hero.astro";
 import Skill from "@/components/Skill.astro";
 import Journey from "@/components/Journey.astro";
 import ProjectList from "@/components/ProjectList.astro";
+import ContactLinks from "@/components/ContactLinks.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getSortedProjects } from "@/utils/getSortedProjects";
-import config from "@/config";
-
-const { site } = config;
 
 const projects = await getSortedProjects("en");
 const featuredProjects = projects.filter(({ data }) => data.featured);
@@ -28,37 +26,12 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
 <Layout>
   <Header />
   <main id="main-content" class="mx-6 flex flex-col items-center sm:mx-24">
-    <SocialsDesktop />
-    <section class="flex min-h-screen flex-col justify-center">
-      <div class="mb-24 sm:mb-60">
-        <p class="mb-4 text-center text-xl font-light text-accent sm:mb-5 sm:text-2xl">
-          Greetings, I'm
-        </p>
-        <h1 class="mb-5 text-center text-4xl font-semibold text-foreground sm:mb-8 sm:text-6xl">
-          {site.author}
-        </h1>
-        <p class="text-center text-lg text-foreground sm:text-2xl">
-          I design and build digital products and services
-        </p>
-      </div>
-    </section>
-    <Section title="Hi, I'm Lorenzo">
-      <div class="max-w-4xl sm:ml-12">
-        <p class="mb-4 text-center text-lg text-foreground sm:mb-6 sm:text-left sm:text-xl">
-          I began my programming journey in middle school, driven by curiosity.
-          Subsequently, I learned about networking and web development in high
-          school, mastering <b>Django </b>and <b>Bootstrap</b>.<br />
-          <br />
-          Moving to this day, I'm enrolled in a <b>university degree</b>,
-          seeking to expand my understanding of A.I. and become a data
-          scientist.
-          <br />
-          <br />
-          I'm genuinely curious, capable of teamwork and willful to improve
-          along my experiences.
-        </p>
-      </div>
-    </Section>
+    <Hero greeting="Hi, I'm" role="Computer Science Engineer">
+      I'm doing my master's in Computer Science and Engineering at Politecnico
+      di Milano, after a bachelor's in Artificial Intelligence. My work
+      experience focuses on NLP in the medical domain, in particular on
+      automatically extracting information from free text.
+    </Hero>
     <Section title="Skills">
       <div class="flex w-full max-w-6xl flex-wrap justify-center gap-4">
         <Skill
@@ -181,11 +154,7 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
       <p class="mb-8 text-center text-lg text-foreground sm:text-left sm:text-xl">
         Are you interested in building something together?
       </p>
-      <LinkButton
-        text="Get in touch"
-        href={`mailto:${site.mail}`}
-        ariaLabel="Get in touch"
-      />
+      <ContactLinks class="sm:justify-center" />
     </Section>
   </main>
   <Footer />

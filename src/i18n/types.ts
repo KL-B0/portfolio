@@ -5,6 +5,10 @@ export interface UIStrings {
     projectsLabel: string;
     scrollTop: string;
   };
+  contact: {
+    /** Label of the email button */
+    email: string;
+  };
   journey: {
     /** Accessible label of the work and education switch */
     show: string;

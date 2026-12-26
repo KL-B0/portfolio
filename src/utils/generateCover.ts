@@ -23,7 +23,7 @@ const PALETTES = [
 /** Changing it redraws every cover */
 const SALT = "205";
 
-type Shape =
+export type Shape =
   { type: "quarter"; turns: number } | { type: "circle" | "square" | "dot" };
 
 type Tile = Shape & { x: number; y: number; color: string };

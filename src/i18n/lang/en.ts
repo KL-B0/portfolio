@@ -6,6 +6,9 @@ export default {
     projectsLabel: "Navigate to the Projects section",
     scrollTop: "Scroll to the top of the page",
   },
+  contact: {
+    email: "Email me",
+  },
   journey: {
     show: "Choose what the journey shows",
     work: "Work",

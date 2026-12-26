@@ -1,0 +1,53 @@
+---
+import IconGithub from "@/assets/icons/socials/github.svg";
+import IconLinkedin from "@/assets/icons/socials/linkedin.svg";
+import IconMail from "@/assets/icons/socials/mail.svg";
+import config from "@/config";
+import { useTranslations } from "@/i18n";
+
+type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+
+const getSocialUrl = (name: string) =>
+  config.socials.find(social => social.name === name)?.url;
+
+const links = [
+  {
+    href: `mailto:${config.site.mail}`,
+    label: t.contact.email,
+    icon: IconMail,
+    primary: true,
+  },
+  { href: getSocialUrl("linkedin"), label: "LinkedIn", icon: IconLinkedin },
+  { href: getSocialUrl("github"), label: "GitHub", icon: IconGithub },
+].filter(({ href }) => href);
+---
+
+<!-- On phones, the email takes the first row and the profiles share the second -->
+<ul class:list={["grid w-full grid-cols-2 gap-3 sm:flex", className]}>
+  {links.map(({ href, label, icon: Icon, primary }) => (
+    <li class:list={{ "col-span-2": primary }}>
+      <a
+        href={href}
+        target={primary ? undefined : "_blank"}
+        rel={primary ? undefined : "noopener noreferrer"}
+        class:list={[
+          "flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-4 py-2 text-lg font-semibold shadow-xl duration-300 ease-in-out hover:scale-105 motion-reduce:transform-none",
+          primary
+            ? "bg-accent text-accent-foreground dark:text-foreground"
+            : "bg-card text-foreground",
+        ]}
+      >
+        <Icon
+          class="size-6 shrink-0 stroke-current hover:stroke-current"
+          aria-hidden="true"
+        />
+        {label}
+      </a>
+    </li>
+  ))}
+</ul>
