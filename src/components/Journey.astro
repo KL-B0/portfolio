@@ -3,7 +3,7 @@ import type { ComponentProps } from "astro/types";
 import Milestone from "./Milestone.astro";
 
 type Props = {
-  /** From the oldest to the most recent */
+  /** Sorted by the year they ended, with ongoing ones last */
   milestones: ComponentProps<typeof Milestone>[];
 };
 
