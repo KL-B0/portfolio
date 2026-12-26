@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
+import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
 import IconLink from "@/assets/icons/IconLink.svg";
 import IconGithub from "@/assets/icons/socials/github.svg";
 import ProjectCover from "@/components/ProjectCover.astro";
@@ -8,9 +9,14 @@ import config from "@/config";
 import { useTranslations } from "@/i18n";
 import { getProjectSlug, getProjectUrl } from "@/utils/getProjectPaths";
 
-type Props = CollectionEntry<"projects">;
+type Props = {
+  project: CollectionEntry<"projects">;
+  /** Whether it is the project shown first, with a larger cover */
+  lead?: boolean;
+};
 
-const { id, data } = Astro.props;
+const { project, lead = false } = Astro.props;
+const { id, data } = project;
 const { title, description, tags, releaseDate, cover } = data;
 
 const locale = Astro.currentLocale ?? config.site.lang;
@@ -23,6 +29,8 @@ const links = [
 
 const imageClass =
   "size-full object-cover object-top-left duration-300 ease-out group-hover:scale-104 motion-reduce:transform-none";
+const linkClass =
+  "text-foreground @max-wide:bg-background flex h-11 items-center justify-center gap-1.75 text-[0.9375rem] underline-offset-4 @max-wide:flex-1 @max-wide:rounded-xl";
 ---
 
 <!--
@@ -30,23 +38,32 @@ const imageClass =
   image and the links (20px radius - 8px padding = 12px).
   Wide: the image on the left, with the description overlapping it.
 -->
-<div class="@container">
-  <article class="group has-[h3_a:focus-visible]:outline-accent @max-wide:bg-card relative outline-offset-4 has-[h3_a:focus-visible]:outline-4 @max-wide:rounded-[20px] @max-wide:p-2 @max-wide:shadow-xl @wide:flex @wide:items-center @wide:rounded-xl @wide:outline-offset-8 dark:@max-wide:ring-1 dark:@max-wide:ring-white/10">
-    <div class="relative aspect-12/7 overflow-hidden rounded-xl after:absolute after:inset-0 after:rounded-xl @wide:w-[58%] @wide:shrink-0 dark:@max-wide:after:inset-ring dark:@max-wide:after:inset-ring-white/10">
+<div class="@container h-full">
+  <article class="group has-[h3_a:focus-visible]:outline-accent @max-wide:bg-card relative outline-offset-4 @max-wide:flex @max-wide:h-full @max-wide:flex-col has-[h3_a:focus-visible]:outline-4 @max-wide:rounded-[20px] @max-wide:p-2 @max-wide:shadow-xl @wide:flex @wide:items-center @wide:rounded-xl @wide:outline-offset-8 dark:@max-wide:ring-1 dark:@max-wide:ring-white/10">
+    <div
+      class:list={[
+        "relative overflow-hidden rounded-xl after:absolute after:inset-0 after:rounded-xl @wide:w-[56%] @wide:shrink-0 dark:@max-wide:after:inset-ring dark:@max-wide:after:inset-ring-white/10",
+        lead ? "aspect-12/7" : "aspect-2/1",
+      ]}
+    >
       {cover ? (
         <Image
           src={cover}
           alt=""
           widths={[400, 700, 1000, 1300]}
-          sizes="(min-width: 1280px) 632px, (min-width: 768px) 58vw, 100vw"
+          sizes="(min-width: 1280px) 632px, (min-width: 768px) 56vw, 100vw"
           class={imageClass}
         />
       ) : (
-        <ProjectCover slug={getProjectSlug(id)} class={imageClass} />
+        <ProjectCover
+          slug={getProjectSlug(id)}
+          lead={lead}
+          class={imageClass}
+        />
       )}
     </div>
 
-    <div class="flex min-w-0 flex-col gap-2 @max-wide:px-3 @max-wide:pt-4 @wide:flex-1 @wide:gap-2.5 @5xl:gap-3.5">
+    <div class="flex min-w-0 flex-1 flex-col gap-2 @max-wide:px-3 @max-wide:pt-4 @wide:gap-2.5 @5xl:gap-3.5">
       <div class="flex items-baseline justify-between gap-4 @wide:flex-col-reverse @wide:items-end @wide:gap-1 @wide:pr-1 @wide:pl-4">
         <h3 class="text-[1.625rem] leading-tight font-semibold text-balance wrap-anywhere @wide:text-right @wide:text-3xl @5xl:text-[2.5rem]">
           <a
@@ -68,36 +85,38 @@ const imageClass =
         {description}
       </p>
 
-      <div class="flex flex-col @max-wide:mt-1 @wide:items-end @wide:gap-1 @wide:pr-1 @wide:pl-4">
+      <div class="flex flex-col @max-wide:mt-1 @max-wide:flex-1 @wide:items-end @wide:gap-1 @wide:pr-1 @wide:pl-4">
         <ul class="text-muted flex flex-wrap gap-x-4 gap-y-1 text-[0.9375rem] @wide:gap-x-3 @5xl:gap-x-4 @wide:justify-end @5xl:text-base">
           {tags.map(tag => (
             <li>{tag}</li>
           ))}
         </ul>
 
-        {links.length > 0 ? (
-          <ul class="flex @max-wide:-mx-3 @max-wide:mt-4 @max-wide:gap-2 @wide:-mr-2.5">
-            {links.map(({ href, label, icon: Icon }) => (
-              <li class="relative z-30 @max-wide:flex-1">
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-foreground @max-wide:bg-background @wide:hover:text-accent-text flex h-11 items-center justify-center gap-1.75 text-[0.9375rem] underline-offset-4 @max-wide:rounded-xl @max-wide:hover:underline @wide:w-11"
-                >
-                  <Icon
-                    class="size-4.5 stroke-current hover:stroke-current @wide:size-6"
-                    aria-hidden="true"
-                  />
-                  <span class="@wide:sr-only">{label}</span>
-                  <span class="sr-only">: {title}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div class="@max-wide:h-3" />
-        )}
+        <div class="flex @max-wide:-mx-3 @max-wide:mt-auto @max-wide:gap-2 @max-wide:pt-4 @wide:gap-5">
+          {/* Only a hint, since the link of the title covers the whole card */}
+          <span
+            class:list={[linkClass, "group-hover:underline"]}
+            aria-hidden="true"
+          >
+            {t.project.details}
+            <IconChevronLeft class="-ml-1 size-4.5 rotate-180 stroke-current" />
+          </span>
+          {links.map(({ href, label, icon: Icon }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[linkClass, "relative z-30 hover:underline"]}
+            >
+              <Icon
+                class="size-4.5 stroke-current hover:stroke-current"
+                aria-hidden="true"
+              />
+              {label}
+              <span class="sr-only">: {title}</span>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </article>
