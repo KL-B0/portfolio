@@ -28,10 +28,59 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
   <main id="main-content" class="mx-6 flex flex-col items-center sm:mx-24">
     <Hero greeting="Ciao, sono" role="Ingegnere Informatico">
       Frequento la magistrale in Ingegneria Informatica al Politecnico di
-      Milano, dopo la laurea in Intelligenza Artificiale. La mia esperienza
-      lavorativa si concentra sull'NLP in ambito medico, in particolare
-      sull'estrazione automatica di informazioni dal testo libero.
+      Milano, dopo la laurea in Intelligenza Artificiale. Le mie competenze
+      uniscono IA, gestione della conoscenza e ingegneria ICT: lavoro con
+      modelli linguistici, ontologie e processi aziendali, e sviluppo il
+      software che li mette in pratica.
     </Hero>
+    <Section title="Percorso">
+      <Journey
+        work={[
+          {
+            title: "Sviluppatore Software",
+            location: "Associazione NoiSea",
+            date: "giu - lug 2019",
+          },
+          {
+            title: "NLP Engineer",
+            location: "Università Vita-Salute San Raffaele",
+            date: "apr - giu 2024",
+          },
+          {
+            title: "NLP Engineer",
+            location: "Università Vita-Salute San Raffaele",
+            date: "nov 2024 - apr 2025",
+          },
+        ]}
+        education={[
+          {
+            title: "Perito Informatico",
+            location: "ITT Ettore Molinari",
+            date: "2017 - 2019",
+          },
+          {
+            title: "Studente d'Interscambio",
+            location: "Danimarca",
+            date: "2019 - 2020",
+          },
+          {
+            title: "Perito Informatico",
+            location: "ITT Ettore Molinari",
+            date: "2020 - 2021",
+          },
+          {
+            title: "Laurea in Intelligenza Artificiale",
+            location: "Università di Pavia",
+            date: "2021 - 2024",
+          },
+          {
+            title: "Ingegnere Informatico",
+            location: "Politecnico di Milano",
+            date: "2024 - adesso",
+          },
+        ]}
+      />
+    </Section>
     <Section title="Competenze">
       <div class="flex w-full max-w-6xl flex-wrap justify-center gap-4">
         <Skill
@@ -89,54 +138,6 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
           ]}
         />
       </div>
-    </Section>
-    <Section title="Percorso">
-      <Journey
-        work={[
-          {
-            title: "Sviluppatore Software",
-            location: "Associazione NoiSea",
-            date: "giu - lug 2019",
-          },
-          {
-            title: "NLP Engineer",
-            location: "Università Vita-Salute San Raffaele",
-            date: "apr - giu 2024",
-          },
-          {
-            title: "NLP Engineer",
-            location: "Università Vita-Salute San Raffaele",
-            date: "nov 2024 - apr 2025",
-          },
-        ]}
-        education={[
-          {
-            title: "Perito Informatico",
-            location: "ITT Ettore Molinari",
-            date: "2017 - 2019",
-          },
-          {
-            title: "Studente d'Interscambio",
-            location: "Danimarca",
-            date: "2019 - 2020",
-          },
-          {
-            title: "Perito Informatico",
-            location: "ITT Ettore Molinari",
-            date: "2020 - 2021",
-          },
-          {
-            title: "Laurea in Intelligenza Artificiale",
-            location: "Università di Pavia",
-            date: "2021 - 2024",
-          },
-          {
-            title: "Ingegnere Informatico",
-            location: "Politecnico di Milano",
-            date: "2024 - adesso",
-          },
-        ]}
-      />
     </Section>
     <Section title="Progetti in evidenza">
       <!-- Slightly wider than the other sections, to give room to the images -->

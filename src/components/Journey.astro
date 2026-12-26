@@ -30,7 +30,10 @@ const tabs = [
 ] as const;
 ---
 
-<!-- The selected radio button decides which list shows, so no script is needed -->
+<!--
+  The selected radio button decides which list shows, so no script is needed.
+  Without autocomplete, a page refresh goes back to the first one.
+-->
 <div class="group flex w-full flex-col items-center">
   <fieldset class="bg-card mb-6 flex rounded-xl p-1 text-lg shadow-xl sm:mb-8 sm:text-xl">
     <legend class="sr-only">{t.journey.show}</legend>
@@ -41,6 +44,7 @@ const tabs = [
           name="journey"
           value={kind}
           checked={index === 0}
+          autocomplete="off"
           class="sr-only"
         />
         {label}

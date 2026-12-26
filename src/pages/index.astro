@@ -28,10 +28,59 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
   <main id="main-content" class="mx-6 flex flex-col items-center sm:mx-24">
     <Hero greeting="Hi, I'm" role="Computer Science Engineer">
       I'm doing my master's in Computer Science and Engineering at Politecnico
-      di Milano, after a bachelor's in Artificial Intelligence. My work
-      experience focuses on NLP in the medical domain, in particular on
-      automatically extracting information from free text.
+      di Milano, after a bachelor's in Artificial Intelligence. My skills bring
+      together AI, knowledge management and ICT engineering: I work with
+      language models, ontologies and business processes, and build the software
+      around them.
     </Hero>
+    <Section title="Journey">
+      <Journey
+        work={[
+          {
+            title: "Software Developer",
+            location: "Associazione NoiSea",
+            date: "Jun - Jul 2019",
+          },
+          {
+            title: "NLP Engineer",
+            location: "Università Vita-Salute San Raffaele",
+            date: "Apr - Jun 2024",
+          },
+          {
+            title: "NLP Engineer",
+            location: "Università Vita-Salute San Raffaele",
+            date: "Nov 2024 - Apr 2025",
+          },
+        ]}
+        education={[
+          {
+            title: "IT Technician",
+            location: "ITT Ettore Molinari",
+            date: "2017 - 2019",
+          },
+          {
+            title: "Exchange Student",
+            location: "Denmark",
+            date: "2019 - 2020",
+          },
+          {
+            title: "IT Technician",
+            location: "ITT Ettore Molinari",
+            date: "2020 - 2021",
+          },
+          {
+            title: "BSc in Artificial Intelligence",
+            location: "Università di Pavia",
+            date: "2021 - 2024",
+          },
+          {
+            title: "Computer Science Engineer",
+            location: "Politecnico di Milano",
+            date: "2024 - now",
+          },
+        ]}
+      />
+    </Section>
     <Section title="Skills">
       <div class="flex w-full max-w-6xl flex-wrap justify-center gap-4">
         <Skill
@@ -89,54 +138,6 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
           ]}
         />
       </div>
-    </Section>
-    <Section title="Journey">
-      <Journey
-        work={[
-          {
-            title: "Software Developer",
-            location: "Associazione NoiSea",
-            date: "Jun - Jul 2019",
-          },
-          {
-            title: "NLP Engineer",
-            location: "Università Vita-Salute San Raffaele",
-            date: "Apr - Jun 2024",
-          },
-          {
-            title: "NLP Engineer",
-            location: "Università Vita-Salute San Raffaele",
-            date: "Nov 2024 - Apr 2025",
-          },
-        ]}
-        education={[
-          {
-            title: "IT Technician",
-            location: "ITT Ettore Molinari",
-            date: "2017 - 2019",
-          },
-          {
-            title: "Exchange Student",
-            location: "Denmark",
-            date: "2019 - 2020",
-          },
-          {
-            title: "IT Technician",
-            location: "ITT Ettore Molinari",
-            date: "2020 - 2021",
-          },
-          {
-            title: "BSc in Artificial Intelligence",
-            location: "Università di Pavia",
-            date: "2021 - 2024",
-          },
-          {
-            title: "Computer Science Engineer",
-            location: "Politecnico di Milano",
-            date: "2024 - now",
-          },
-        ]}
-      />
     </Section>
     <Section title="Featured projects">
       <!-- Slightly wider than the other sections, to give room to the images -->
