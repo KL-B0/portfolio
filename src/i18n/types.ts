@@ -5,6 +5,12 @@ export interface UIStrings {
     projectsLabel: string;
     scrollTop: string;
   };
+  journey: {
+    /** Accessible label of the work and education switch */
+    show: string;
+    work: string;
+    education: string;
+  };
   project: {
     back: string;
     more: string;

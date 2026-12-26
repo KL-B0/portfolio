@@ -12,8 +12,7 @@ import ScrollUp from "@/components/ScrollUp.astro";
 import Section from "@/components/Section.astro";
 import SocialsDesktop from "@/components/SocialsDesktop.astro";
 import Skill from "@/components/Skill.astro";
-import LeftMilestone from "@/components/milestone/LeftMilestone.astro";
-import RightMilestone from "@/components/milestone/RightMilestone.astro";
+import Journey from "@/components/Journey.astro";
 import ProjectList from "@/components/ProjectList.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -119,34 +118,52 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
       </div>
     </Section>
     <Section title="Journey">
-      <div class="grid w-full max-w-xs grid-cols-journey gap-4 xl:max-w-2xl xl:grid-cols-journey-md">
-        <LeftMilestone
-          title="IT Technitian"
-          location="ITT Ettore Molinari"
-          date="2017 - 2019"
-        />
-        <RightMilestone
-          title="Exchange Student"
-          location="Denmark"
-          date="2019 - 2020"
-        />
-        <LeftMilestone
-          title="IT Technitian"
-          location="ITT Ettore Molinari"
-          date="2020 - 2021"
-        />
-        <RightMilestone
-          title="AI Doctor"
-          location="University of Pavia"
-          date="2021 - 2024"
-        />
-        <LeftMilestone
-          title="Management Engineer"
-          location="Politecnico of Milan"
-          date="2024 - now"
-          last
-        />
-      </div>
+      <Journey
+        work={[
+          {
+            title: "Software Developer",
+            location: "Associazione NoiSea",
+            date: "Jun - Jul 2019",
+          },
+          {
+            title: "NLP Engineer",
+            location: "Università Vita-Salute San Raffaele",
+            date: "Apr - Jun 2024",
+          },
+          {
+            title: "NLP Engineer",
+            location: "Università Vita-Salute San Raffaele",
+            date: "Nov 2024 - Apr 2025",
+          },
+        ]}
+        education={[
+          {
+            title: "IT Technician",
+            location: "ITT Ettore Molinari",
+            date: "2017 - 2019",
+          },
+          {
+            title: "Exchange Student",
+            location: "Denmark",
+            date: "2019 - 2020",
+          },
+          {
+            title: "IT Technician",
+            location: "ITT Ettore Molinari",
+            date: "2020 - 2021",
+          },
+          {
+            title: "BSc in Artificial Intelligence",
+            location: "Università di Pavia",
+            date: "2021 - 2024",
+          },
+          {
+            title: "Computer Science Engineer",
+            location: "Politecnico di Milano",
+            date: "2024 - now",
+          },
+        ]}
+      />
     </Section>
     <Section title="Featured projects">
       <!-- Slightly wider than the other sections, to give room to the images -->

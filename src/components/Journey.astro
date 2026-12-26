@@ -1,0 +1,76 @@
+---
+import type { ComponentProps } from "astro/types";
+import { useTranslations } from "@/i18n";
+import Milestone from "./Milestone.astro";
+
+type Entry = Omit<ComponentProps<typeof Milestone>, "kind">;
+
+// Each list goes from the oldest to the most recent
+type Props = {
+  work: Entry[];
+  education: Entry[];
+};
+
+const { work, education } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+
+const tabs = [
+  {
+    kind: "work",
+    label: t.journey.work,
+    entries: work,
+    listClass: "group-has-[[value=work]:checked]:grid",
+  },
+  {
+    kind: "education",
+    label: t.journey.education,
+    entries: education,
+    listClass: "group-has-[[value=education]:checked]:grid",
+  },
+] as const;
+---
+
+<!-- The selected radio button decides which list shows, so no script is needed -->
+<div class="group flex w-full flex-col items-center">
+  <fieldset class="bg-card mb-6 flex rounded-xl p-1 text-lg shadow-xl sm:mb-8 sm:text-xl">
+    <legend class="sr-only">{t.journey.show}</legend>
+    {tabs.map(({ kind, label }, index) => (
+      <label class="text-foreground has-checked:bg-accent has-checked:text-accent-foreground outline-accent relative cursor-pointer rounded-lg px-5 py-2 font-semibold outline-offset-2 duration-100 has-focus-visible:outline-4">
+        <input
+          type="radio"
+          name="journey"
+          value={kind}
+          checked={index === 0}
+          class="sr-only"
+        />
+        {label}
+      </label>
+    ))}
+  </fieldset>
+  {tabs.map(({ kind, entries, listClass }) => (
+    <ol
+      class:list={[
+        "grid-cols-journey xl:grid-cols-journey-md hidden w-full max-w-xs gap-4 xl:max-w-2xl",
+        listClass,
+      ]}
+    >
+      {entries.map((entry, index) => (
+        <li class="col-span-full grid grid-cols-subgrid">
+          <div class="row-start-1 xl:col-start-2">
+            <span class="milestone-dot" />
+            {index < entries.length - 1 && <span class="milestone-bar" />}
+          </div>
+          {/* On desktop, cards alternate between the two sides of the line */}
+          <div
+            class:list={[
+              "row-start-1",
+              index % 2 === 0 ? "xl:col-start-1" : "xl:col-start-3",
+            ]}
+          >
+            <Milestone kind={kind} {...entry} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  ))}
+</div>
