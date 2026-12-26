@@ -1,4 +1,6 @@
 ---
+import SectionTitle from "./SectionTitle.astro";
+
 type Props = {
   pageTitle: string;
   pageDescription?: string;
@@ -7,11 +9,12 @@ type Props = {
 const { pageTitle, pageDescription } = Astro.props;
 ---
 
-<main
-  id="main-content"
-  class="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-4 pb-4"
->
-  <h2 class="text-center text-2xl font-semibold sm:text-3xl">{pageTitle}</h2>
-  <p class="mt-2 mb-6 text-center text-lg sm:text-xl">{pageDescription}</p>
-  <slot />
+<main id="main-content" class="mx-6 mb-18 flex-1 sm:mx-10 lg:mx-24 lg:mb-28">
+  <div class="mx-auto w-full max-w-6xl pt-4">
+    <SectionTitle as="h1" title={pageTitle} shape={{ type: "circle" }} />
+    <p class="text-muted mt-2 mb-8 text-lg sm:text-xl lg:mb-12">
+      {pageDescription}
+    </p>
+    <slot />
+  </div>
 </main>

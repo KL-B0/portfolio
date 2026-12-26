@@ -1,17 +1,19 @@
 ---
 import type { ComponentProps } from "astro/types";
 import { useTranslations } from "@/i18n";
+import Section from "./Section.astro";
 import Milestone from "./Milestone.astro";
 
-type Entry = Omit<ComponentProps<typeof Milestone>, "kind">;
+type Entry = Omit<ComponentProps<typeof Milestone>, "index" | "last">;
 
 // Each list goes from the most recent to the oldest
 type Props = {
+  title: string;
   work: Entry[];
   education: Entry[];
 };
 
-const { work, education } = Astro.props;
+const { title, work, education } = Astro.props;
 const t = useTranslations(Astro.currentLocale);
 
 const tabs = [
@@ -34,11 +36,16 @@ const tabs = [
   The selected radio button decides which list shows, so no script is needed.
   Without autocomplete, a page refresh goes back to the first one.
 -->
-<div class="group flex w-full flex-col items-center">
-  <fieldset class="bg-card mb-6 flex rounded-xl p-1 text-lg shadow-xl sm:mb-8 sm:text-xl">
+<Section
+  title={title}
+  class="group"
+  narrow
+  shape={{ type: "quarter", turns: 1 }}
+>
+  <fieldset slot="aside" class="surface flex p-1 text-lg md:shrink-0">
     <legend class="sr-only">{t.journey.show}</legend>
     {tabs.map(({ kind, label }, index) => (
-      <label class="text-foreground has-checked:bg-accent has-checked:text-accent-foreground outline-accent relative cursor-pointer rounded-lg px-5 py-2 font-semibold outline-offset-2 duration-100 has-focus-visible:outline-4">
+      <label class="text-foreground has-checked:bg-accent has-checked:text-accent-foreground outline-accent relative cursor-pointer rounded-lg px-5 max-md:flex-1 max-md:text-center py-2 font-semibold outline-offset-2 duration-100 has-focus-visible:outline-4">
         <input
           type="radio"
           name="journey"
@@ -51,30 +58,20 @@ const tabs = [
       </label>
     ))}
   </fieldset>
-  {tabs.map(({ kind, entries, listClass }) => (
+  {tabs.map(({ entries, listClass }) => (
     <ol
       class:list={[
-        "grid-cols-journey xl:grid-cols-journey-md hidden w-full max-w-xs gap-4 xl:max-w-2xl",
+        "grid-cols-journey lg:grid-cols-journey-md hidden w-full gap-x-4 gap-y-(--journey-gap) [--journey-gap:1.5rem] lg:auto-rows-fr lg:gap-x-5 lg:[--journey-gap:1rem]",
         listClass,
       ]}
     >
       {entries.map((entry, index) => (
-        <li class="col-span-full grid grid-cols-subgrid">
-          <div class="row-start-1 xl:col-start-2">
-            <span class="milestone-dot" />
-            {index < entries.length - 1 && <span class="milestone-bar" />}
-          </div>
-          {/* On desktop, cards alternate between the two sides of the line */}
-          <div
-            class:list={[
-              "row-start-1",
-              index % 2 === 0 ? "xl:col-start-1" : "xl:col-start-3",
-            ]}
-          >
-            <Milestone kind={kind} {...entry} />
-          </div>
-        </li>
+        <Milestone
+          {...entry}
+          index={index}
+          last={index === entries.length - 1}
+        />
       ))}
     </ol>
   ))}
-</div>
+</Section>

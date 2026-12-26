@@ -1,0 +1,26 @@
+---
+import type { ComponentProps } from "astro/types";
+import Tile from "./Tile.astro";
+
+export type Props = {
+  title: string;
+  /** Shape of the project covers that marks the title */
+  shape: ComponentProps<typeof Tile>["shape"];
+  as?: "h1" | "h2";
+};
+
+const { title, shape, as: Heading = "h2" } = Astro.props;
+---
+
+<Heading class="text-foreground flex items-center gap-3 text-3xl font-semibold text-balance lg:gap-4 lg:text-[2.75rem] lg:leading-tight">
+  <svg
+    viewBox="0 0 200 200"
+    class="size-5 shrink-0 lg:size-7"
+    aria-hidden="true"
+  >
+    <g stroke="none">
+      <Tile x={0} y={0} shape={shape} class="fill-accent" />
+    </g>
+  </svg>
+  {title}
+</Heading>

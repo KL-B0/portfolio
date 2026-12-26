@@ -1,29 +1,60 @@
 ---
-import IconCalendarDays from "@/assets/icons/IconCalendarDays.svg";
-import IconGraduationCap from "@/assets/icons/IconGraduationCap.svg";
-import IconBriefcase from "@/assets/icons/IconBriefcase.svg";
+import type { ComponentProps } from "astro/types";
+import Tile from "./Tile.astro";
 
 export type Props = {
-  kind: "education" | "work";
   title: string;
   location: string;
   date: string;
+  /** Position in the journey, from the most recent */
+  index: number;
+  last: boolean;
 };
 
-const { kind, title, location, date } = Astro.props;
-const KindIcon = kind === "work" ? IconBriefcase : IconGraduationCap;
+const { title, location, date, index, last } = Astro.props;
+
+const markers: Omit<ComponentProps<typeof Tile>, "x" | "y">[] = [
+  { shape: { type: "square" }, class: "fill-accent" },
+  { shape: { type: "circle" }, class: "fill-denim" },
+  { shape: { type: "quarter", turns: 1 }, class: "fill-foreground" },
+];
+const marker = markers[index % markers.length];
+
+// On desktop, the card and the date swap sides at each step
+const cardFirst = index % 2 === 0;
 ---
 
-<div class="bg-card flex max-w-(--breakpoint-xl) flex-col gap-3 rounded-xl p-4 shadow-xl">
-  <h3 class="text-foreground mb-1 text-center text-lg font-bold sm:text-xl">
-    {title}
-  </h3>
-  <div class="flex flex-row items-center gap-2">
-    <KindIcon class="text-muted h-6 w-5 shrink-0 sm:w-8" />
-    <p class="text-muted sm:text-lg">{location}</p>
+<!-- Narrow: the line on the left, with the date above the card -->
+<li class="relative col-span-full grid grid-cols-subgrid items-center gap-y-2">
+  {!last && (
+    <span class="bg-sky absolute top-3 left-2.5 h-[calc(100%+var(--journey-gap))] w-1 lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2" />
+  )}
+  <svg
+    viewBox="0 0 200 200"
+    class="bg-background relative col-start-1 row-start-1 box-content size-6 py-1 lg:col-start-2 lg:size-7 lg:py-2"
+    aria-hidden="true"
+  >
+    <g stroke="none">
+      <Tile x={0} y={0} {...marker} />
+    </g>
+  </svg>
+  <div
+    class:list={[
+      "surface col-start-2 row-start-2 px-4 py-4 text-center lg:row-start-1 lg:py-5",
+      cardFirst ? "lg:col-start-1" : "lg:col-start-3",
+    ]}
+  >
+    <h3 class="text-foreground text-lg leading-snug font-semibold text-balance sm:text-xl">
+      {title}
+    </h3>
+    <p class="text-muted mt-1 text-balance">{location}</p>
   </div>
-  <div class="flex flex-row items-center gap-2">
-    <IconCalendarDays class="text-muted h-6 w-5 shrink-0 sm:w-8" />
-    <p class="text-muted sm:text-lg">{date}</p>
-  </div>
-</div>
+  <p
+    class:list={[
+      "text-muted col-start-2 row-start-1 lg:text-lg",
+      cardFirst ? "lg:col-start-3" : "lg:col-start-1 lg:text-right",
+    ]}
+  >
+    {date}
+  </p>
+</li>

@@ -7,12 +7,12 @@ const COLUMNS = COVER_WIDTH / TILE;
 /** The last row is cut in half by the bottom edge */
 const ROWS = Math.ceil(COVER_HEIGHT / TILE);
 
-const NAVY = "#18223d";
-const RED = "#d62b3f";
+export const NAVY = "#18223d";
+export const RED = "#d62b3f";
 const PINK = "#f3a3a4";
-const DENIM = "#5d7dc0";
-const SKY = "#bccbea";
-const WHITE = "#eef3fc";
+export const DENIM = "#5d7dc0";
+export const SKY = "#bccbea";
+export const WHITE = "#eef3fc";
 
 const PALETTES = [
   { background: NAVY, tiles: [RED, SKY, DENIM, RED] },

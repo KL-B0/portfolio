@@ -14,7 +14,7 @@ import Hero from "@/components/Hero.astro";
 import Skill from "@/components/Skill.astro";
 import Journey from "@/components/Journey.astro";
 import ProjectList from "@/components/ProjectList.astro";
-import ContactLinks from "@/components/ContactLinks.astro";
+import Contact from "@/components/Contact.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getSortedProjects } from "@/utils/getSortedProjects";
@@ -25,7 +25,10 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
 
 <Layout>
   <Header />
-  <main id="main-content" class="mx-6 flex flex-col items-center sm:mx-24">
+  <main
+    id="main-content"
+    class="mx-6 mb-18 flex flex-col items-center sm:mx-10 lg:mx-24 lg:mb-28"
+  >
     <Hero greeting="Hi, I'm" role="Computer Science Engineer">
       I'm doing my master's in Computer Science and Engineering at Politecnico
       di Milano, after a bachelor's in Artificial Intelligence. My skills bring
@@ -33,56 +36,55 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
       language models, ontologies and business processes, and build the software
       around them.
     </Hero>
-    <Section title="Journey">
-      <Journey
-        work={[
-          {
-            title: "NLP Engineer",
-            location: "Università Vita-Salute San Raffaele",
-            date: "Nov 2024 - Apr 2025",
-          },
-          {
-            title: "NLP Engineer",
-            location: "Università Vita-Salute San Raffaele",
-            date: "Apr - Jun 2024",
-          },
-          {
-            title: "Software Developer",
-            location: "Associazione NoiSea",
-            date: "Jun - Jul 2019",
-          },
-        ]}
-        education={[
-          {
-            title: "Computer Science Engineer",
-            location: "Politecnico di Milano",
-            date: "2024 - now",
-          },
-          {
-            title: "BSc in Artificial Intelligence",
-            location: "Università di Pavia",
-            date: "2021 - 2024",
-          },
-          {
-            title: "IT Technician",
-            location: "ITT Ettore Molinari",
-            date: "2020 - 2021",
-          },
-          {
-            title: "Exchange Student",
-            location: "Denmark",
-            date: "2019 - 2020",
-          },
-          {
-            title: "IT Technician",
-            location: "ITT Ettore Molinari",
-            date: "2017 - 2019",
-          },
-        ]}
-      />
-    </Section>
-    <Section title="Skills">
-      <div class="flex w-full max-w-6xl flex-wrap justify-center gap-4">
+    <Journey
+      title="Journey"
+      work={[
+        {
+          title: "NLP Engineer",
+          location: "Università Vita-Salute San Raffaele",
+          date: "Nov 2024 - Apr 2025",
+        },
+        {
+          title: "NLP Engineer",
+          location: "Università Vita-Salute San Raffaele",
+          date: "Apr - Jun 2024",
+        },
+        {
+          title: "Software Developer",
+          location: "Associazione NoiSea",
+          date: "Jun - Jul 2019",
+        },
+      ]}
+      education={[
+        {
+          title: "Computer Science Engineer",
+          location: "Politecnico di Milano",
+          date: "2024 - now",
+        },
+        {
+          title: "BSc in Artificial Intelligence",
+          location: "Università di Pavia",
+          date: "2021 - 2024",
+        },
+        {
+          title: "IT Technician",
+          location: "ITT Ettore Molinari",
+          date: "2020 - 2021",
+        },
+        {
+          title: "Exchange Student",
+          location: "Denmark",
+          date: "2019 - 2020",
+        },
+        {
+          title: "IT Technician",
+          location: "ITT Ettore Molinari",
+          date: "2017 - 2019",
+        },
+      ]}
+    />
+    <Section title="Skills" narrow shape={{ type: "square" }}>
+      <div class="grid items-start gap-4 sm:grid-cols-2">
         <Skill
           id="artificial_intelligence"
           name="Artificial Intelligence"
@@ -139,24 +141,17 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
         />
       </div>
     </Section>
-    <Section title="Featured projects">
-      <!-- Slightly wider than the other sections, to give room to the images -->
-      <ProjectList
-        projects={featuredProjects}
-        class="max-sm:w-[calc(100%+1rem)] sm:max-lg:w-[calc(100%+2rem)]"
-      />
-      <LinkButton
-        text="See more projects"
-        href={getRelativeLocaleUrl("en", "/projects")}
-        ariaLabel="See more projects"
-      />
+    <Section title="Featured projects" shape={{ type: "circle" }}>
+      <ProjectList projects={featuredProjects} />
+      <div class="mt-10 flex justify-center lg:mt-14">
+        <LinkButton
+          text="See more projects"
+          href={getRelativeLocaleUrl("en", "/projects")}
+          ariaLabel="See more projects"
+        />
+      </div>
     </Section>
-    <Section title="Contact">
-      <p class="mb-8 text-center text-lg text-muted sm:text-left sm:text-xl">
-        Are you interested in building something together?
-      </p>
-      <ContactLinks class="sm:justify-center" />
-    </Section>
+    <Contact title="Are you looking to build something together?" />
   </main>
   <Footer />
   <ScrollUp />
