@@ -19,7 +19,6 @@ export default {
     more: "Guarda il progetto su:",
     websiteName: "Sito web",
     website: "Apri la pagina web del progetto",
-    gitlab: "Apri la pagina GitLab del progetto",
     github: "Apri la pagina GitHub del progetto",
   },
 } satisfies UIStrings;

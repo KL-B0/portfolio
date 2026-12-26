@@ -6,12 +6,14 @@ export type Props = {
   title: string;
   location: string;
   date: string;
+  /** What the role was about, in a sentence */
+  description?: string;
   /** Position in the journey, from the most recent */
   index: number;
   last: boolean;
 };
 
-const { title, location, date, index, last } = Astro.props;
+const { title, location, date, description, index, last } = Astro.props;
 
 const markers: Omit<ComponentProps<typeof Tile>, "x" | "y">[] = [
   { shape: { type: "square" }, class: "fill-accent" },
@@ -48,6 +50,9 @@ const cardFirst = index % 2 === 0;
       {title}
     </h3>
     <p class="text-muted mt-1 text-balance">{location}</p>
+    {description && (
+      <p class="text-foreground mt-3 text-pretty">{description}</p>
+    )}
   </div>
   <p
     class:list={[
