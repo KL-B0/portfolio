@@ -15,29 +15,29 @@ const { title, skills } = Astro.props;
 
 // Shapes of the portrait and their shades, one for each field
 const tiles = [
-  "bg-sky rounded-2xl rounded-tl-[4rem] lg:rounded-tl-[6rem]",
+  "bg-sky rounded-2xl rounded-tl-[4rem]",
   "bg-sky/50 rounded-[50%]",
   "bg-sky rounded-2xl",
-  "bg-sky/50 rounded-2xl rounded-br-[4rem] lg:rounded-br-[6rem]",
+  "bg-sky/50 rounded-2xl rounded-br-[4rem]",
   "bg-sky rounded-2xl",
-  "bg-sky/50 rounded-2xl rounded-tr-[4rem] lg:rounded-tr-[6rem]",
+  "bg-sky/50 rounded-2xl rounded-tr-[4rem]",
 ];
 ---
 
 <!--
   A mosaic of touching shapes, like the one around the portrait: a tile for
-  each field, and a wide one below with the items of the selected field, in the
-  same color.
+  each field, and a large one with the items of the selected field, in the same
+  color. The large one is below the others, or on their right on desktop.
   The selected radio button decides which items show, so no script is needed.
 -->
 <Section title={title} shape={{ type: "square" }}>
-  <fieldset class="grid grid-cols-3 lg:grid-cols-6">
+  <fieldset class="grid grid-cols-3 lg:grid-cols-[repeat(3,8.75rem)_1fr]">
     <legend class="sr-only">{title}</legend>
     {skills.map(({ name, icon: Icon, items }, index) => (
       <div class="group contents">
         <label
           class:list={[
-            "text-foreground has-checked:bg-selected outline-link relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 px-2 text-center text-[0.8125rem] leading-tight font-medium duration-200 has-checked:text-white has-focus-visible:z-10 has-focus-visible:outline-4 sm:aspect-2/1 sm:text-base lg:aspect-4/3 lg:gap-2.5 lg:px-4 xl:text-lg/tight",
+            "text-foreground has-checked:bg-selected outline-link relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 px-2 text-center text-[0.8125rem] leading-tight font-medium duration-200 has-checked:text-white has-focus-visible:z-10 has-focus-visible:outline-4 sm:aspect-2/1 sm:text-base lg:aspect-square lg:gap-2.5 lg:text-[0.9375rem]/tight",
             tiles[index % tiles.length],
           ]}
         >
@@ -55,10 +55,14 @@ const tiles = [
           />
           {name}
         </label>
-        <div class="bg-selected order-1 col-span-full hidden min-h-32 items-center rounded-2xl rounded-br-[4rem] p-4 group-has-checked:flex sm:px-8 lg:min-h-28 lg:rounded-br-[7rem] lg:px-10">
+        <div class="bg-selected order-1 col-span-full hidden min-h-32 items-center rounded-2xl rounded-br-[4rem] p-4 group-has-checked:flex sm:px-8 relative overflow-hidden lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1 lg:rounded-br-[8rem] lg:px-10 xl:px-14">
+          <Icon
+            class="absolute -right-2 hidden size-64 stroke-current text-white opacity-10 hover:stroke-current lg:block"
+            aria-hidden="true"
+          />
           {/* Cuts out the dot before the first item of each line */}
-          <div class="overflow-hidden">
-            <ul class="-ml-6 flex flex-wrap gap-y-1 font-medium text-white sm:text-xl lg:-ml-9 xl:text-2xl">
+          <div class="relative overflow-hidden">
+            <ul class="-ml-6 flex flex-wrap gap-y-1 font-medium text-white sm:text-xl lg:gap-y-2 lg:-ml-9 xl:text-2xl">
               {items.map(item => (
                 <li class="relative pl-6 before:absolute before:top-1/2 before:left-2 before:size-2 before:-translate-y-1/2 before:rounded-full before:bg-[#9db6ea] lg:pl-9 lg:before:left-3.5">
                   {item}
