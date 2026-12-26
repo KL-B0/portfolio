@@ -68,17 +68,19 @@ const t = useTranslations(Astro.currentLocale);
     class="mx-auto w-full max-w-3xl flex-1 flex-col px-4 pb-12"
   >
     <div class="flex flex-col items-center gap-4">
-      <h1 class="text-accent text-center text-3xl font-semibold">{title}</h1>
+      <h1 class="text-accent-text text-center text-3xl font-semibold">
+        {title}
+      </h1>
       <ul class="flex flex-row gap-4 text-sm">
         {tags.map(tag => (
-          <li class="bg-card text-foreground rounded-xl px-3 py-1 text-sm sm:text-base">
+          <li class="bg-card text-muted rounded-xl px-3 py-1 text-sm sm:text-base">
             {tag}
           </li>
         ))}
       </ul>
       <div class="flex flex-row items-center gap-2">
-        <IconCalendarDays class="text-foreground h-6 w-5 sm:w-8" />
-        <p class="text-foreground text-base sm:text-lg">
+        <IconCalendarDays class="text-muted h-6 w-5 sm:w-8" />
+        <p class="text-muted text-base sm:text-lg">
           {releaseDate.getFullYear()}
         </p>
       </div>
@@ -88,7 +90,7 @@ const t = useTranslations(Astro.currentLocale);
     </article>
     {(websiteLink || gitlabLink || githubLink) && (
       <div class="mt-8 flex flex-col items-center gap-3">
-        <p class="text-foreground text-base sm:text-lg">{t.project.more}</p>
+        <p class="text-muted text-base sm:text-lg">{t.project.more}</p>
         <div class="flex flex-row gap-4">
           {websiteLink && (
             <SocialButton

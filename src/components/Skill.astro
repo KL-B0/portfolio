@@ -22,11 +22,11 @@ const { id, name, icon: Icon, items } = Astro.props;
     <p class="text-lg text-foreground sm:text-xl">{name}</p>
     <IconChevronDown
       id={"skill-arrow-" + id}
-      class="ml-auto size-6 text-foreground duration-100"
+      class="ml-auto size-6 text-muted duration-100"
     />
   </div>
   <div id={"skill-items-" + id} class="hidden pr-4 pb-4 pl-12">
-    <ul class="list-disc text-lg text-foreground sm:text-xl">
+    <ul class="list-disc text-lg text-muted sm:text-xl">
       {items.map(item => (
         <li>{item}</li>
       ))}

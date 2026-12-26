@@ -7,17 +7,17 @@ const COLUMNS = COVER_WIDTH / TILE;
 /** The last row is cut in half by the bottom edge */
 const ROWS = Math.ceil(COVER_HEIGHT / TILE);
 
-const INK = "#23272f";
-const RED = "#e62e3d";
-const PINK = "#f2949b";
-const SLATE = "#59616f";
-const MIST = "#dcdfe5";
-const WHITE = "#f6f7f9";
+const NAVY = "#18223d";
+const RED = "#d62b3f";
+const PINK = "#f3a3a4";
+const DENIM = "#5d7dc0";
+const SKY = "#bccbea";
+const WHITE = "#eef3fc";
 
 const PALETTES = [
-  { background: INK, tiles: [RED, MIST, SLATE, RED] },
-  { background: RED, tiles: [INK, WHITE, PINK, INK] },
-  { background: SLATE, tiles: [INK, MIST, RED, MIST] },
+  { background: NAVY, tiles: [RED, SKY, DENIM, RED] },
+  { background: RED, tiles: [NAVY, WHITE, PINK, NAVY] },
+  { background: DENIM, tiles: [NAVY, SKY, RED, SKY] },
 ];
 
 /** Changing it redraws every cover */

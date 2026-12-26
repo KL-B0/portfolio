@@ -15,11 +15,14 @@
   }
 
   p,
-  strong,
   ol,
   ul,
   figcaption,
   table {
+    @apply text-muted;
+  }
+
+  strong {
     @apply text-foreground;
   }
 
@@ -46,10 +49,6 @@
 
   img {
     @apply border-border mx-auto my-2 border-2;
-  }
-
-  figcaption {
-    @apply opacity-70;
   }
 
   th,
