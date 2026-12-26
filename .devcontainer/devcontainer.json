@@ -1,19 +1,28 @@
 {
-    "name": "Node.js Dev Container",
+    "name": "Portfolio Dev Container",
     "image": "mcr.microsoft.com/devcontainers/typescript-node:26",
     "features": {
-        "ghcr.io/devcontainers/features/git-lfs:1": {}
+        "ghcr.io/devcontainers/features/git-lfs:1": {},
+        "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+    },
+    "mounts": [
+        "source=claude-code-config,target=/home/node/.claude,type=volume"
+    ],
+    "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/home/node/.claude"
     },
     "customizations": {
         "vscode": {
             "extensions": [
+                "anthropic.claude-code",
                 "astro-build.astro-vscode",
-                "bradlc.vscode-tailwindcss"
+                "bradlc.vscode-tailwindcss",
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode"
             ]
         }
     },
+    "onCreateCommand": "sudo chown -R node:node /home/node/.claude",
     "postCreateCommand": "npm install",
-    "forwardPorts": [
-        4321
-    ]
+    "forwardPorts": [4321]
 }
