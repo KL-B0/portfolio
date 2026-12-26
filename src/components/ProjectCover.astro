@@ -1,4 +1,5 @@
 ---
+import Tile from "@/components/Tile.astro";
 import {
   COVER_HEIGHT,
   COVER_WIDTH,
@@ -23,22 +24,7 @@ const { background, tiles } = generateCover(slug);
   <g stroke="none">
     <rect width={COVER_WIDTH} height={COVER_HEIGHT} fill={background}></rect>
     {tiles.map(tile => (
-      <g
-        transform={`translate(${tile.x * 200} ${tile.y * 200})`}
-        fill={tile.color}
-      >
-        {tile.type === "quarter" && (
-          <path
-            d="M0 0H200A200 200 0 0 1 0 200Z"
-            transform={`rotate(${tile.turns * 90} 100 100)`}
-          />
-        )}
-        {tile.type === "circle" && <circle cx="100" cy="100" r="100" />}
-        {tile.type === "square" && <rect width="200" height="200" rx="38" />}
-        {tile.type === "dot" && (
-          <rect x="60" y="60" width="80" height="80" rx="20" />
-        )}
-      </g>
+      <Tile shape={tile} x={tile.x} y={tile.y} fill={tile.color} />
     ))}
   </g>
 </svg>

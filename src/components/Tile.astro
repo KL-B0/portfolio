@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { Shape } from "@/utils/generateCover";
+
+/** A shape of the project covers, drawn on a 200 x 200 tile of an SVG grid */
+type Props = {
+  shape: Shape;
+  /** Column and row on the grid */
+  x: number;
+  y: number;
+} & Pick<HTMLAttributes<"g">, "fill" | "class">;
+
+const { shape, x, y, ...attributes } = Astro.props;
+---
+
+<g transform={`translate(${x * 200} ${y * 200})`} {...attributes}>
+  {shape.type === "quarter" && (
+    <path
+      d="M0 0H200A200 200 0 0 1 0 200Z"
+      transform={`rotate(${shape.turns * 90} 100 100)`}
+    />
+  )}
+  {shape.type === "circle" && <circle cx="100" cy="100" r="100" />}
+  {shape.type === "square" && <rect width="200" height="200" rx="38" />}
+  {shape.type === "dot" && (
+    <rect x="60" y="60" width="80" height="80" rx="20" />
+  )}
+</g>

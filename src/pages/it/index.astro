@@ -10,16 +10,14 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import ScrollUp from "@/components/ScrollUp.astro";
 import Section from "@/components/Section.astro";
-import SocialsDesktop from "@/components/SocialsDesktop.astro";
+import Hero from "@/components/Hero.astro";
 import Skill from "@/components/Skill.astro";
 import Journey from "@/components/Journey.astro";
 import ProjectList from "@/components/ProjectList.astro";
+import ContactLinks from "@/components/ContactLinks.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getSortedProjects } from "@/utils/getSortedProjects";
-import config from "@/config";
-
-const { site } = config;
 
 const projects = await getSortedProjects("it");
 const featuredProjects = projects.filter(({ data }) => data.featured);
@@ -28,35 +26,60 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
 <Layout>
   <Header />
   <main id="main-content" class="mx-6 flex flex-col items-center sm:mx-24">
-    <SocialsDesktop />
-    <section class="flex min-h-screen flex-col justify-center">
-      <div class="mb-24 sm:mb-60">
-        <p class="mb-4 text-center text-xl font-light text-accent sm:mb-5 sm:text-2xl">
-          Salve, sono
-        </p>
-        <h1 class="mb-5 text-center text-4xl font-semibold text-foreground sm:mb-8 sm:text-6xl">
-          {site.author}
-        </h1>
-        <p class="text-center text-lg text-foreground sm:text-2xl">
-          Progetto e sviluppo prodotti e servizi digitali
-        </p>
-      </div>
-    </section>
-    <Section title="Ciao, sono Lorenzo">
-      <div class="max-w-4xl sm:ml-12">
-        <p class="mb-4 text-center text-lg text-foreground sm:mb-6 sm:text-left sm:text-xl">
-          Ho iniziato a programmare quando ero ancora alle medie. Ho imparato lo
-          sviluppo web e le reti durante la scuola superiore, padroneggiando{" "}
-          <b>Django</b> e <b>Bootstrap</b>.<br />
-          <br />
-          Ad oggi, sono iscritto a un <b>corso universitario</b>, dove sto
-          espandendo la mia conoscenza dell'I.A. e diventando un data scientist.
-          <br />
-          <br />
-          Sono curioso, capace del lavoro di squadra e volenteroso di migliorare
-          attraverso le mie esperienze.
-        </p>
-      </div>
+    <Hero greeting="Ciao, sono" role="Ingegnere Informatico">
+      Frequento la magistrale in Ingegneria Informatica al Politecnico di
+      Milano, dopo la laurea in Intelligenza Artificiale. Le mie competenze
+      uniscono IA, gestione della conoscenza e ingegneria ICT: lavoro con
+      modelli linguistici, ontologie e processi aziendali, e sviluppo il
+      software che li mette in pratica.
+    </Hero>
+    <Section title="Percorso">
+      <Journey
+        work={[
+          {
+            title: "NLP Engineer",
+            location: "Università Vita-Salute San Raffaele",
+            date: "nov 2024 - apr 2025",
+          },
+          {
+            title: "NLP Engineer",
+            location: "Università Vita-Salute San Raffaele",
+            date: "apr - giu 2024",
+          },
+          {
+            title: "Sviluppatore Software",
+            location: "Associazione NoiSea",
+            date: "giu - lug 2019",
+          },
+        ]}
+        education={[
+          {
+            title: "Ingegnere Informatico",
+            location: "Politecnico di Milano",
+            date: "2024 - adesso",
+          },
+          {
+            title: "Laurea in Intelligenza Artificiale",
+            location: "Università di Pavia",
+            date: "2021 - 2024",
+          },
+          {
+            title: "Perito Informatico",
+            location: "ITT Ettore Molinari",
+            date: "2020 - 2021",
+          },
+          {
+            title: "Studente d'Interscambio",
+            location: "Danimarca",
+            date: "2019 - 2020",
+          },
+          {
+            title: "Perito Informatico",
+            location: "ITT Ettore Molinari",
+            date: "2017 - 2019",
+          },
+        ]}
+      />
     </Section>
     <Section title="Competenze">
       <div class="flex w-full max-w-6xl flex-wrap justify-center gap-4">
@@ -116,54 +139,6 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
         />
       </div>
     </Section>
-    <Section title="Percorso">
-      <Journey
-        work={[
-          {
-            title: "Sviluppatore Software",
-            location: "Associazione NoiSea",
-            date: "giu - lug 2019",
-          },
-          {
-            title: "NLP Engineer",
-            location: "Università Vita-Salute San Raffaele",
-            date: "apr - giu 2024",
-          },
-          {
-            title: "NLP Engineer",
-            location: "Università Vita-Salute San Raffaele",
-            date: "nov 2024 - apr 2025",
-          },
-        ]}
-        education={[
-          {
-            title: "Perito Informatico",
-            location: "ITT Ettore Molinari",
-            date: "2017 - 2019",
-          },
-          {
-            title: "Studente d'Interscambio",
-            location: "Danimarca",
-            date: "2019 - 2020",
-          },
-          {
-            title: "Perito Informatico",
-            location: "ITT Ettore Molinari",
-            date: "2020 - 2021",
-          },
-          {
-            title: "Laurea in Intelligenza Artificiale",
-            location: "Università di Pavia",
-            date: "2021 - 2024",
-          },
-          {
-            title: "Ingegnere Informatico",
-            location: "Politecnico di Milano",
-            date: "2024 - adesso",
-          },
-        ]}
-      />
-    </Section>
     <Section title="Progetti in evidenza">
       <!-- Slightly wider than the other sections, to give room to the images -->
       <ProjectList
@@ -178,13 +153,9 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
     </Section>
     <Section title="Contatti">
       <p class="mb-8 text-center text-lg text-foreground sm:text-left sm:text-xl">
-        Sei interessato a costruire qualcosa insieme?
+        Ti interessa costruire qualcosa insieme?
       </p>
-      <LinkButton
-        text="Contattami"
-        href={`mailto:${site.mail}`}
-        ariaLabel="Contattami"
-      />
+      <ContactLinks class="sm:justify-center" />
     </Section>
   </main>
   <Footer />

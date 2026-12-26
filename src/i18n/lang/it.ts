@@ -6,6 +6,9 @@ export default {
     projectsLabel: "Naviga alla sezione Progetti",
     scrollTop: "Scorri in cima alla pagina",
   },
+  contact: {
+    email: "Scrivimi",
+  },
   journey: {
     show: "Scegli cosa mostrare nel percorso",
     work: "Lavoro",
