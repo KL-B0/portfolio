@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Serve the IBM Plex Serif font from the website instead of Google Fonts
 - Show the navigation items directly in the mobile header
 - Restyle the section titles and even out the spacing between sections
+- Show the journey dates beside the cards, on the other side of the line
 - Turn the contact section into a postcard, with only email and LinkedIn
 
 ### Removed
