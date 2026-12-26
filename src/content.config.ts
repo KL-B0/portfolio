@@ -16,6 +16,8 @@ const projects = defineCollection({
       gitlabLink: z.string().optional(),
       githubLink: z.string().optional(),
       featured: z.boolean().optional(),
+      /** Card image, replaces the generated cover */
+      cover: image().optional(),
       ogImage: image().or(z.string()).optional(),
       canonicalURL: z.string().optional(),
     }),

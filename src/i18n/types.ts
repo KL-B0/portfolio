@@ -8,6 +8,8 @@ export interface UIStrings {
   project: {
     back: string;
     more: string;
+    /** Short name of the website link */
+    websiteName: string;
     website: string;
     gitlab: string;
     github: string;

@@ -14,7 +14,7 @@ import SocialsDesktop from "@/components/SocialsDesktop.astro";
 import Skill from "@/components/Skill.astro";
 import LeftMilestone from "@/components/milestone/LeftMilestone.astro";
 import RightMilestone from "@/components/milestone/RightMilestone.astro";
-import ProjectCard from "@/components/ProjectCard.astro";
+import ProjectList from "@/components/ProjectList.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getSortedProjects } from "@/utils/getSortedProjects";
@@ -137,11 +137,11 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
       </div>
     </Section>
     <Section title="Featured projects">
-      <div class="mb-6 grid w-full max-w-xs grid-cols-1 gap-4 sm:mb-8 xl:max-w-3xl xl:grid-cols-2 2xl:max-w-6xl 2xl:grid-cols-3">
-        {featuredProjects.map(project => (
-          <ProjectCard {...project} />
-        ))}
-      </div>
+      <!-- Slightly wider than the other sections, to give room to the images -->
+      <ProjectList
+        projects={featuredProjects}
+        class="max-sm:w-[calc(100%+1rem)] sm:max-lg:w-[calc(100%+2rem)]"
+      />
       <LinkButton
         text="See more projects"
         href={getRelativeLocaleUrl("en", "/projects")}

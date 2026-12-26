@@ -3,7 +3,7 @@ import Layout from "@/layouts/Layout.astro";
 import Main from "@/components/Main.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import ProjectCard from "@/components/ProjectCard.astro";
+import ProjectList from "@/components/ProjectList.astro";
 import { getSortedProjects } from "@/utils/getSortedProjects";
 
 const projects = await getSortedProjects("en");
@@ -12,11 +12,7 @@ const projects = await getSortedProjects("en");
 <Layout>
   <Header activeNav="projects" />
   <Main pageTitle="Projects" pageDescription="All the projects I've worked at">
-    <div class="mb-6 grid w-full max-w-xs grid-cols-1 gap-4 sm:mb-8 md:max-w-3xl md:grid-cols-2 xl:max-w-6xl xl:grid-cols-3">
-      {projects.map(project => (
-        <ProjectCard {...project} />
-      ))}
-    </div>
+    <ProjectList projects={projects} />
   </Main>
   <Footer />
 </Layout>

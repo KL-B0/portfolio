@@ -52,6 +52,16 @@ The layout follows [AstroPaper](https://github.com/satnaing/astro-paper).
 └── astro.config.ts
 ```
 
+## Project covers
+
+Each project card shows a cover generated from the name of its file.
+Set `cover` in the front matter to show an image instead, such as a screenshot.
+Images are cropped to a 12:7 ratio, starting from the top left corner.
+
+```yaml
+cover: ../../../assets/projects/embothy.png
+```
+
 ## Contributing
 
 Feel free to open any issue [here](https://gitlab.com/KL-B0/portfolio/-/issues).

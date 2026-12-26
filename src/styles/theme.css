@@ -3,9 +3,13 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-muted: var(--muted);
   --color-accent-foreground: var(--accent-foreground);
   --color-card: var(--card);
   --color-border: var(--border);
+  /* Width from which the project cards show the image beside the text */
+  --container-wide: 37rem;
   --font-app: var(--font-ibm-plex-serif);
   --grid-template-columns-journey: max-content 1fr;
   --grid-template-columns-journey-md: 1fr max-content 1fr;
@@ -16,7 +20,10 @@
   --background: #dcdfe5;
   --foreground: #23272f;
   --accent: #e62e3d;
+  /* Accent for text, readable on both the background and the cards */
+  --accent-text: #e62e3d;
   --accent-foreground: #f6f7f9;
+  --muted: #4a515d;
   --card: #f6f7f9;
   --border: #ffffff0d;
 }
@@ -28,6 +35,7 @@
     --foreground: #f6f7f9;
     --accent: #cc3340;
     --accent-foreground: #23272f;
+    --muted: #b9bec8;
     --card: #23272f;
     --border: #ffffff0d;
   }
