@@ -24,59 +24,22 @@ const t = useTranslations(locale);
     Skip to content
   </a>
   <div class="mx-auto flex max-w-(--breakpoint-2xl) flex-col items-center justify-between sm:flex-row">
-    <div class="relative flex w-full items-start justify-center p-4 sm:items-center sm:py-8">
+    <div class="flex w-full items-center justify-center p-4 sm:py-8">
       <a
         href={getRelativeLocaleUrl(locale, "/")}
-        class="absolute top-4 left-4 z-50 h-10 w-10 py-1 whitespace-nowrap sm:static sm:h-12 sm:w-12"
+        class="h-10 w-10 shrink-0 py-1 sm:h-12 sm:w-12"
         aria-label="Navigate back to the homepage"
       >
         <IconLogo class="text-accent h-full w-full" />
       </a>
 
-      <nav
-        id="nav-menu"
-        class="flex w-full flex-col items-center sm:ml-2 sm:flex-row sm:justify-end sm:px-4"
-      >
-        <button
-          id="menu-btn"
-          class="focus-outline group self-end p-2 sm:hidden"
-          aria-label="Open Menu"
-          aria-expanded="false"
-          aria-controls="menu-items"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="size-6 scale-125"
-          >
-            <g class="transition-opacity duration-75 ease-in-out group-aria-expanded:opacity-0">
-              <line x1="4" x2="20" y1="12" y2="12"></line>
-              <line x1="4" x2="20" y1="6" y2="6"></line>
-              <line x1="4" x2="20" y1="18" y2="18"></line>
-            </g>
-            <g class="opacity-0 transition-opacity duration-75 ease-in-out group-aria-expanded:opacity-100">
-              <path d="M18 6 6 18"></path>
-              <path d="m6 6 12 12"></path>
-            </g>
-          </svg>
-        </button>
-        <!-- Navigation items -->
-        <ul
-          id="menu-items"
-          class="mt-4 hidden w-44 grid-cols-2 gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0"
-        >
-          <li class="col-span-2 flex items-center justify-center">
+      <nav class="ml-2 flex w-full justify-end sm:px-4">
+        <ul class="flex items-center gap-x-2 sm:gap-x-5">
+          <li class="flex items-center justify-center">
             <a
               href={getRelativeLocaleUrl(locale, "/projects/")}
               class:list={[
-                "text-foreground hover:text-accent w-full px-4 py-3 text-center text-xl font-medium duration-75 sm:px-2 sm:py-1",
+                "text-foreground hover:text-accent px-2 py-1.5 text-center text-xl font-medium duration-75 sm:py-1",
                 {
                   "underline decoration-2 underline-offset-4":
                     activeNav === "projects",
@@ -89,7 +52,7 @@ const t = useTranslations(locale);
           </li>
 
           <!-- Locale toggler -->
-          <li class="col-span-2 flex items-center justify-center">
+          <li class="flex items-center justify-center">
             <a
               href={
                 locale === "en"
@@ -97,7 +60,7 @@ const t = useTranslations(locale);
                   : getRelativeLocaleUrl("en", Astro.url.pathname.slice(3))
               }
               aria-label="Switch language"
-              class="p-1"
+              class="p-2 sm:p-1"
             >
               <IconLanguages class="text-foreground hover:text-accent size-6 duration-75" />
             </a>
@@ -107,27 +70,3 @@ const t = useTranslations(locale);
     </div>
   </div>
 </header>
-
-<script>
-  function toggleNav() {
-    // Toggle menu
-    const menuBtn = document.querySelector("#menu-btn");
-    const menuItems = document.querySelector("#menu-items");
-
-    menuBtn?.addEventListener("click", () => {
-      const menuExpanded = menuBtn.getAttribute("aria-expanded") === "true";
-      menuBtn.setAttribute("aria-expanded", menuExpanded ? "false" : "true");
-      menuBtn.setAttribute(
-        "aria-label",
-        menuExpanded ? "Open Menu" : "Close Menu"
-      );
-      menuItems?.classList.toggle("hidden");
-      menuItems?.classList.toggle("grid");
-    });
-  }
-
-  toggleNav();
-
-  // Runs on view transitions navigation
-  document.addEventListener("astro:after-swap", toggleNav);
-</script>
