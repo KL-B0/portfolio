@@ -12,23 +12,20 @@ type Props = {
 const { id, name, icon: Icon, items } = Astro.props;
 ---
 
-<div
-  class="flex h-min max-w-sm flex-col rounded-xl bg-card shadow-xl sm:mb-0"
-  transition:persist
->
+<div class="flex h-min w-92 max-w-full flex-col rounded-xl bg-card shadow-xl sm:mb-0">
   <div
     id={"skill-toggle-" + id}
     data-skill={id}
     class="flex w-full cursor-pointer flex-row items-center gap-3 p-4"
   >
     <Icon class="text-foreground size-6" />
-    <p class="text-center text-lg text-foreground sm:text-xl">{name}</p>
+    <p class="text-lg text-foreground sm:text-xl">{name}</p>
     <IconChevronDown
       id={"skill-arrow-" + id}
       class="ml-auto size-6 text-foreground duration-100"
     />
   </div>
-  <div id={"skill-items-" + id} class="hidden px-12 pb-4">
+  <div id={"skill-items-" + id} class="hidden pr-4 pb-4 pl-12">
     <ul class="list-disc text-lg text-foreground sm:text-xl">
       {items.map(item => (
         <li>{item}</li>

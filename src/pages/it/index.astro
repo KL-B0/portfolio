@@ -1,10 +1,10 @@
 ---
 import IconBrainCircuit from "@/assets/icons/IconBrainCircuit.svg";
+import IconCodeXml from "@/assets/icons/IconCodeXml.svg";
 import IconContainer from "@/assets/icons/IconContainer.svg";
-import IconDatabase from "@/assets/icons/IconDatabase.svg";
-import IconGamepad2 from "@/assets/icons/IconGamepad2.svg";
-import IconLayoutTemplate from "@/assets/icons/IconLayoutTemplate.svg";
 import IconUsers from "@/assets/icons/IconUsers.svg";
+import IconWaypoints from "@/assets/icons/IconWaypoints.svg";
+import IconWorkflow from "@/assets/icons/IconWorkflow.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -60,48 +60,60 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
       </div>
     </Section>
     <Section title="Competenze">
-      <div class="grid gap-4 sm:mx-20 lg:grid-cols-2 2xl:grid-cols-3">
+      <div class="flex w-full max-w-6xl flex-wrap justify-center gap-4">
         <Skill
           id="artificial_intelligence"
           name="Intelligenza Artificiale"
           icon={IconBrainCircuit}
-          items={["Python", "PyTorch", "Transformers", "RDF & OWL", "SKLearn"]}
+          items={[
+            "Python",
+            "PyTorch",
+            "Hugging Face Transformers",
+            "LLM (Gemma, Llama)",
+            "scikit-learn",
+          ]}
         />
         <Skill
-          id="management"
-          name="Gestione"
-          icon={IconUsers}
+          id="knowledge_management"
+          name="Gestione della Conoscenza"
+          icon={IconWaypoints}
+          items={["RDF & OWL 2", "SPARQL", "Protégé", "SQL"]}
+        />
+        <Skill
+          id="ict_engineering"
+          name="Ingegneria ICT"
+          icon={IconWorkflow}
+          items={["BPMN", "Camunda", "API REST"]}
+        />
+        <Skill
+          id="software_development"
+          name="Sviluppo Software"
+          icon={IconCodeXml}
           items={[
-            "Project Management",
-            "Agile & Scrum",
-            "Innovation",
-            "Finance",
-            "Strategy",
+            "Python & Django",
+            "Java & Spring",
+            "PostgreSQL",
+            "TypeScript & JavaScript",
+            "HTML & CSS",
           ]}
         />
         <Skill
           id="dev_ops"
           name="DevOps"
           icon={IconContainer}
-          items={["GitHub", "GitLab", "Git", "Docker"]}
+          items={["CI/CD", "Linux", "Docker", "Git", "GitHub & GitLab"]}
         />
         <Skill
-          id="backend"
-          name="Back-end"
-          icon={IconDatabase}
-          items={["Django", "Python", "Java", "SQL", "Linux"]}
-        />
-        <Skill
-          id="frontend"
-          name="Front-end"
-          icon={IconLayoutTemplate}
-          items={["HTML", "CSS", "JavaScript", "TailwindCSS", "TypeScript"]}
-        />
-        <Skill
-          id="gamedev"
-          name="Game Dev"
-          icon={IconGamepad2}
-          items={["Pygame", "Godot", "C++"]}
+          id="management"
+          name="Management"
+          icon={IconUsers}
+          items={[
+            "Project Management",
+            "Agile & Scrum",
+            "Innovazione",
+            "Finanza",
+            "Strategia",
+          ]}
         />
       </div>
     </Section>
