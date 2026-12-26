@@ -3,7 +3,6 @@ import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import IconLink from "@/assets/icons/IconLink.svg";
 import IconGithub from "@/assets/icons/socials/github.svg";
-import IconGitlab from "@/assets/icons/socials/gitlab.svg";
 import ProjectCover from "@/components/ProjectCover.astro";
 import config from "@/config";
 import { useTranslations } from "@/i18n";
@@ -20,7 +19,6 @@ const t = useTranslations(locale);
 const links = [
   { href: data.websiteLink, label: t.project.websiteName, icon: IconLink },
   { href: data.githubLink, label: "GitHub", icon: IconGithub },
-  { href: data.gitlabLink, label: "GitLab", icon: IconGitlab },
 ].filter(({ href }) => href);
 
 const imageClass =

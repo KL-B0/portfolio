@@ -1,6 +1,6 @@
 ---
 title: Embothy
-description: Un gioco per smartphone progettato per insegnare l'empatia ai propri utenti.
+description: Vincitore del contest CampBus 2020, un gioco per smartphone che insegna l'empatia ai giocatori.
 tags:
   - Godot
   - Android

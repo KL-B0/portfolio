@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Restyle the section titles and even out the spacing between sections
 - Show the journey dates beside the cards, on the other side of the line
 - Turn the contact section into a postcard, with only email and LinkedIn
+- Describe each work experience in the journey
+- Mention the CampBus 2020 first place on the Embothy card
 
 ### Removed
 
@@ -29,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mobile menu
 - React, Astro Icon and resvg-js dependencies
 - Game Dev skills
+- GitLab links
 
 ### Fixed
 

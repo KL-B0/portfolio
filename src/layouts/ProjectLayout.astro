@@ -4,7 +4,6 @@ import IconCalendarDays from "@/assets/icons/IconCalendarDays.svg";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
 import IconLink from "@/assets/icons/IconLink.svg";
 import IconGithub from "@/assets/icons/socials/github.svg";
-import IconGitlab from "@/assets/icons/socials/gitlab.svg";
 import Layout from "./Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -26,7 +25,6 @@ const {
   tags,
   releaseDate,
   websiteLink,
-  gitlabLink,
   githubLink,
   ogImage: initOgImage,
   canonicalURL,
@@ -88,7 +86,7 @@ const t = useTranslations(Astro.currentLocale);
     <article id="article" class="prose app-prose mx-auto mt-8 max-w-3xl">
       <Content />
     </article>
-    {(websiteLink || gitlabLink || githubLink) && (
+    {(websiteLink || githubLink) && (
       <div class="mt-8 flex flex-col items-center gap-3">
         <p class="text-muted text-base sm:text-lg">{t.project.more}</p>
         <div class="flex flex-row gap-4">
@@ -104,13 +102,6 @@ const t = useTranslations(Astro.currentLocale);
               href={githubLink}
               ariaLabel={t.project.github}
               icon={IconGithub}
-            />
-          )}
-          {gitlabLink && (
-            <SocialButton
-              href={gitlabLink}
-              ariaLabel={t.project.gitlab}
-              icon={IconGitlab}
             />
           )}
         </div>

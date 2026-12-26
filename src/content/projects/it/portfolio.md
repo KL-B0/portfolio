@@ -1,6 +1,6 @@
 ---
 title: Portfolio
-description: Una curata presentazione della mia esperienza e del mio lavoro, costruita per essere resposiva e rapida da caricare
+description: Una curata presentazione della mia esperienza e del mio lavoro, costruita per essere responsiva e rapida da caricare
 tags:
   - Astro
   - TailwindCSS
@@ -9,7 +9,6 @@ featured: true
 releaseDate: 2022-10-07
 websiteLink: https://lorenzocapalbo.com/it
 githubLink: https://github.com/KL-B0/portfolio
-gitlabLink: https://gitlab.com/KL-B0/portfolio
 ---
 
 È un sito web statico che presenta la mia esperienza e il mio lavoro, costruito per essere performante e responsivo.

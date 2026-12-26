@@ -16,11 +16,6 @@ export default definePortfolioConfig({
       linkTitle: "Lorenzo Capalbo on GitHub",
     },
     {
-      name: "gitlab",
-      url: "https://gitlab.com/KL-B0",
-      linkTitle: "Lorenzo Capalbo on GitLab",
-    },
-    {
       name: "linkedin",
       url: "https://www.linkedin.com/in/lorenzo-capalbo/",
       linkTitle: "Lorenzo Capalbo on LinkedIn",
