@@ -13,28 +13,34 @@ type Props = {
 
 const { title, skills } = Astro.props;
 
-// Corners that follow the shapes of the portrait: quarter, circle and square
-const badges = [
-  "rounded-xl rounded-tl-[1.25rem]",
-  "rounded-full",
-  "rounded-xl",
-  "rounded-xl rounded-br-[1.25rem]",
-  "rounded-full",
-  "rounded-xl rounded-tr-[1.25rem]",
+// Shapes of the portrait and their shades, one for each field
+const tiles = [
+  "bg-sky rounded-2xl rounded-tl-[4rem] lg:rounded-tl-[6rem]",
+  "bg-sky/50 rounded-[50%]",
+  "bg-sky rounded-2xl",
+  "bg-sky/50 rounded-2xl rounded-br-[4rem] lg:rounded-br-[6rem]",
+  "bg-sky rounded-2xl",
+  "bg-sky/50 rounded-2xl rounded-tr-[4rem] lg:rounded-tr-[6rem]",
 ];
 ---
 
 <!--
+  A mosaic of touching shapes, like the one around the portrait: a tile for
+  each field, and a wide one below with the items of the selected field, in the
+  same color.
   The selected radio button decides which items show, so no script is needed.
-  The items come after every field, in a tray which on desktop is joined to the
-  selected one. The empty side columns keep it away from the tray corners.
 -->
 <Section title={title} shape={{ type: "square" }}>
-  <fieldset class="surface grid grid-cols-3 p-2 lg:grid-cols-[1rem_repeat(6,1fr)_1rem] lg:p-3">
+  <fieldset class="grid grid-cols-3 lg:grid-cols-6">
     <legend class="sr-only">{title}</legend>
     {skills.map(({ name, icon: Icon, items }, index) => (
       <div class="group contents">
-        <label class="text-muted group-first-of-type:lg:col-start-2 hover:text-foreground has-checked:bg-background has-checked:text-foreground outline-link relative flex cursor-pointer flex-col items-center gap-2 rounded-xl px-1 py-2.5 text-center text-sm leading-tight font-medium duration-150 has-focus-visible:outline-4 lg:rounded-b-none lg:py-3 lg:text-base/tight">
+        <label
+          class:list={[
+            "text-foreground has-checked:bg-selected outline-link relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 px-2 text-center text-[0.8125rem] leading-tight font-medium duration-200 has-checked:text-white has-focus-visible:z-10 has-focus-visible:outline-4 sm:aspect-2/1 sm:text-base lg:aspect-4/3 lg:gap-2.5 lg:px-4 xl:text-lg/tight",
+            tiles[index % tiles.length],
+          ]}
+        >
           <input
             type="radio"
             name="skills"
@@ -43,26 +49,24 @@ const badges = [
             autocomplete="off"
             class="sr-only"
           />
-          <span
-            class:list={[
-              "bg-sky/45 text-foreground group-has-checked:bg-selected flex size-10 shrink-0 items-center justify-center duration-150 group-has-checked:text-white",
-              badges[index % badges.length],
-            ]}
-          >
-            <Icon
-              class="size-5 stroke-current hover:stroke-current"
-              aria-hidden="true"
-            />
-          </span>
-          <span class="flex flex-1 items-center">{name}</span>
+          <Icon
+            class="size-6 stroke-current hover:stroke-current lg:size-7"
+            aria-hidden="true"
+          />
+          {name}
         </label>
-        <ul class="bg-background order-1 col-span-full mt-2 hidden min-h-32 flex-wrap content-center justify-center gap-1.5 rounded-xl px-2 py-3 group-has-checked:flex lg:mt-0 lg:min-h-18 lg:gap-2">
-          {items.map(item => (
-            <li class="bg-card text-foreground rounded-lg px-2.5 py-1 text-[0.9375rem] shadow-sm lg:px-3 lg:text-base dark:ring-1 dark:ring-white/10">
-              {item}
-            </li>
-          ))}
-        </ul>
+        <div class="bg-selected order-1 col-span-full hidden min-h-32 items-center rounded-2xl rounded-br-[4rem] p-4 group-has-checked:flex sm:px-8 lg:min-h-28 lg:rounded-br-[7rem] lg:px-10">
+          {/* Cuts out the dot before the first item of each line */}
+          <div class="overflow-hidden">
+            <ul class="-ml-6 flex flex-wrap gap-y-1 font-medium text-white sm:text-xl lg:-ml-9 xl:text-2xl">
+              {items.map(item => (
+                <li class="relative pl-6 before:absolute before:top-1/2 before:left-2 before:size-2 before:-translate-y-1/2 before:rounded-full before:bg-[#9db6ea] lg:pl-9 lg:before:left-3.5">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     ))}
   </fieldset>
