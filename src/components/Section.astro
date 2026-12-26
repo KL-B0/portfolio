@@ -12,19 +12,10 @@ type Props = Pick<SectionTitleProps, "title" | "shape"> & {
 const { title, shape, narrow = false, class: className } = Astro.props;
 ---
 
-<!--
-  The top margin is the only space between sections. On desktop, the `aside`
-  slot stays centered on the row of the title.
--->
+<!-- The top margin is the only space between sections -->
 <section class:list={["mt-18 w-full max-w-6xl lg:mt-28", className]}>
-  <div
-    class:list={[
-      "mb-6 flex flex-col gap-5 md:flex-row md:items-center md:justify-between lg:mb-10",
-      { "lg:grid lg:grid-cols-[1fr_auto_1fr]": Astro.slots.has("aside") },
-    ]}
-  >
+  <div class="mb-6 lg:mb-10">
     <SectionTitle title={title} shape={shape} />
-    <slot name="aside" />
   </div>
   <div class:list={{ "mx-auto lg:max-w-2xl": narrow }}>
     <slot />

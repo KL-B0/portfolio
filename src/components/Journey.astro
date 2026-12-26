@@ -42,7 +42,7 @@ const tabs = [
   narrow
   shape={{ type: "quarter", turns: 1 }}
 >
-  <fieldset slot="aside" class="surface flex p-1 text-lg md:shrink-0">
+  <fieldset class="surface mb-6 flex p-1 text-lg md:mx-auto md:w-fit lg:mb-8">
     <legend class="sr-only">{t.journey.show}</legend>
     {tabs.map(({ kind, label }, index) => (
       <label class="text-foreground has-checked:bg-accent has-checked:text-accent-foreground outline-accent relative cursor-pointer rounded-lg px-5 max-md:flex-1 max-md:text-center py-2 font-semibold outline-offset-2 duration-100 has-focus-visible:outline-4">
