@@ -16,9 +16,7 @@ const { greeting, role } = Astro.props;
   <Portrait />
   <div class="flex w-full max-w-xl flex-col gap-5">
     <div>
-      <p class="text-accent-text mb-1 text-xl font-light sm:text-2xl">
-        {greeting}
-      </p>
+      <p class="text-muted mb-1 text-xl font-light sm:text-2xl">{greeting}</p>
       <h1 class="text-foreground text-4xl font-semibold text-balance sm:text-5xl xl:text-6xl">
         {config.site.author}
       </h1>

@@ -4,12 +4,12 @@ import SectionTitle, {
 } from "./SectionTitle.astro";
 
 type Props = Pick<SectionTitleProps, "title" | "shape"> & {
-  /** On desktop, keeps the content in a narrower column under the title */
-  narrow?: boolean;
+  /** On desktop, puts the content in a panel as wide as the page */
+  panel?: boolean;
   class?: string;
 };
 
-const { title, shape, narrow = false, class: className } = Astro.props;
+const { title, shape, panel = false, class: className } = Astro.props;
 ---
 
 <!-- The top margin is the only space between sections -->
@@ -17,7 +17,7 @@ const { title, shape, narrow = false, class: className } = Astro.props;
   <div class="mb-6 lg:mb-10">
     <SectionTitle title={title} shape={shape} />
   </div>
-  <div class:list={{ "mx-auto lg:max-w-2xl": narrow }}>
+  <div class:list={{ "lg:surface lg:p-10": panel }}>
     <slot />
   </div>
 </section>

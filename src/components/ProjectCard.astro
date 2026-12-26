@@ -31,7 +31,7 @@ const imageClass =
   Wide: the image on the left, with the description overlapping it.
 -->
 <div class="@container">
-  <article class="group has-[h3_a:focus-visible]:outline-accent @max-wide:bg-card relative outline-offset-4 has-[h3_a:focus-visible]:outline-4 @max-wide:rounded-[20px] @max-wide:p-2 @max-wide:shadow-xl @wide:flex @wide:items-center @wide:rounded-xl @wide:outline-offset-8 dark:@max-wide:ring-1 dark:@max-wide:ring-white/10">
+  <article class="group has-[h3_a:focus-visible]:outline-link @max-wide:bg-card relative outline-offset-4 has-[h3_a:focus-visible]:outline-4 @max-wide:rounded-[20px] @max-wide:p-2 @max-wide:shadow-xl @wide:flex @wide:items-center @wide:rounded-xl @wide:outline-offset-8 dark:@max-wide:ring-1 dark:@max-wide:ring-white/10">
     <div class="relative aspect-12/7 overflow-hidden rounded-xl after:absolute after:inset-0 after:rounded-xl @wide:w-[58%] @wide:shrink-0 dark:@max-wide:after:inset-ring dark:@max-wide:after:inset-ring-white/10">
       {cover ? (
         <Image
@@ -51,7 +51,7 @@ const imageClass =
         <h3 class="text-[1.625rem] leading-tight font-semibold text-balance wrap-anywhere @wide:text-right @wide:text-3xl @5xl:text-[2.5rem]">
           <a
             href={getProjectUrl(id, locale)}
-            class="text-foreground group-hover:text-accent-text decoration-2 underline-offset-6 outline-none group-hover:underline after:absolute after:inset-0 after:z-20 focus-visible:outline-none"
+            class="text-foreground group-hover:text-link decoration-2 underline-offset-6 outline-none group-hover:underline after:absolute after:inset-0 after:z-20 focus-visible:outline-none"
           >
             {title}
           </a>
@@ -83,7 +83,7 @@ const imageClass =
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-foreground @max-wide:bg-background @wide:hover:text-accent-text flex h-11 items-center justify-center gap-1.75 text-[0.9375rem] underline-offset-4 @max-wide:rounded-xl @max-wide:hover:underline @wide:w-11"
+                  class="text-foreground @max-wide:bg-background @wide:hover:text-link flex h-11 items-center justify-center gap-1.75 text-[0.9375rem] underline-offset-4 @max-wide:rounded-xl @max-wide:hover:underline @wide:w-11"
                 >
                   <Icon
                     class="size-4.5 stroke-current hover:stroke-current @wide:size-6"

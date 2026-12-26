@@ -176,7 +176,7 @@ const socialImageURL = new URL(ogImage, Astro.url.origin).href;
     />
     <ClientRouter />
   </head>
-  <body class="bg-background font-app text-foreground selection:bg-accent selection:text-accent-foreground flex min-h-svh flex-col">
+  <body class="bg-background font-app text-foreground selection:bg-selected selection:text-white flex min-h-svh flex-col">
     <slot />
   </body>
 </html>

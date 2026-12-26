@@ -32,7 +32,7 @@
   }
 
   a {
-    @apply text-foreground hover:text-accent wrap-break-word decoration-dashed underline-offset-8;
+    @apply text-foreground hover:text-link wrap-break-word decoration-dashed underline-offset-8;
   }
 
   ul {
@@ -40,7 +40,7 @@
   }
 
   li {
-    @apply marker:text-accent;
+    @apply marker:text-denim;
   }
 
   hr {
@@ -67,7 +67,7 @@
   }
 
   blockquote {
-    @apply border-l-accent opacity-80;
+    @apply border-l-denim opacity-80;
   }
 
   details {

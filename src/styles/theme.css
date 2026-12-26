@@ -3,13 +3,14 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
-  --color-accent-text: var(--accent-text);
   --color-muted: var(--muted);
   --color-accent-foreground: var(--accent-foreground);
   --color-card: var(--card);
   --color-border: var(--border);
   --color-denim: var(--denim);
   --color-sky: var(--sky);
+  --color-link: var(--link);
+  --color-selected: var(--selected);
   /* Width from which the project cards show the image beside the text */
   --container-wide: 37rem;
   --font-app: var(--font-ibm-plex-serif);
@@ -21,9 +22,8 @@
 :root {
   --background: #eaeff8;
   --foreground: #18223d;
+  /* Kept for the email buttons, the logo and a few small shapes */
   --accent: #d62b3f;
-  /* Accent for text, readable on both the background and the cards */
-  --accent-text: #c41f34;
   --accent-foreground: #ffffff;
   /* Dimmer than the foreground, for paragraphs and secondary details */
   --muted: #4a577a;
@@ -32,6 +32,10 @@
   /* Blues of the decorative shapes */
   --denim: #5d7dc0;
   --sky: #bccbea;
+  /* Hovered links and keyboard focus */
+  --link: #3c5da6;
+  /* The chosen option of a switch, always under white text */
+  --selected: #18223d;
 }
 
 /* Dark theme values, following the system preference */
@@ -40,12 +44,13 @@
     --background: #111728;
     --foreground: #e3e9f6;
     --accent: #d03346;
-    --accent-text: #f5737f;
     --accent-foreground: #ffffff;
     --muted: #a2aeca;
     --card: #1b2440;
     --border: #ffffff0d;
     --denim: #5d7dc0;
     --sky: #2f4070;
+    --link: #9db6ea;
+    --selected: #40588f;
   }
 }
