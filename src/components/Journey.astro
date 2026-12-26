@@ -5,7 +5,7 @@ import Milestone from "./Milestone.astro";
 
 type Entry = Omit<ComponentProps<typeof Milestone>, "kind">;
 
-// Each list goes from the oldest to the most recent
+// Each list goes from the most recent to the oldest
 type Props = {
   work: Entry[];
   education: Entry[];

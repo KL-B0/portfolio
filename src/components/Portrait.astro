@@ -10,31 +10,62 @@ const ink = "fill-foreground";
 const slate = "fill-[#59616f]";
 const pale = "fill-card dark:fill-[#363c47]";
 
-const tiles: ComponentProps<typeof Tile>[] = [
-  { x: 0, y: 0, shape: { type: "quarter", turns: 2 }, class: red },
-  { x: 0, y: 1, shape: { type: "circle" }, class: ink },
-  { x: 0, y: 2, shape: { type: "square" }, class: slate },
-  { x: 0, y: 3, shape: { type: "quarter", turns: 1 }, class: ink },
-  { x: 0, y: 4, shape: { type: "circle" }, class: red },
-  { x: 1, y: 4, shape: { type: "quarter", turns: 0 }, class: pale },
-  { x: 2, y: 4, shape: { type: "square" }, class: ink },
-  { x: 3, y: 4, shape: { type: "quarter", turns: 3 }, class: red },
+type Frame = {
+  viewBox: string;
+  class: string;
+  tiles: ComponentProps<typeof Tile>[];
+};
+
+const frames: Frame[] = [
+  // Narrow screens: 5 x 5 tiles, around the lower half of a centered picture
+  {
+    viewBox: "0 0 1000 1000",
+    class: "lg:hidden",
+    tiles: [
+      { x: 0, y: 2, shape: { type: "quarter", turns: 2 }, class: red },
+      { x: 0, y: 3, shape: { type: "circle" }, class: ink },
+      { x: 0, y: 4, shape: { type: "quarter", turns: 1 }, class: slate },
+      { x: 1, y: 4, shape: { type: "square" }, class: red },
+      { x: 2, y: 4, shape: { type: "quarter", turns: 0 }, class: pale },
+      { x: 3, y: 4, shape: { type: "circle" }, class: ink },
+      { x: 4, y: 4, shape: { type: "quarter", turns: 0 }, class: red },
+      { x: 4, y: 3, shape: { type: "square" }, class: slate },
+      { x: 4, y: 2, shape: { type: "quarter", turns: 3 }, class: ink },
+    ],
+  },
+  // Wide screens: 4 x 5 tiles, on the left and below the picture
+  {
+    viewBox: "0 0 800 1000",
+    class: "hidden lg:block",
+    tiles: [
+      { x: 0, y: 0, shape: { type: "quarter", turns: 2 }, class: red },
+      { x: 0, y: 1, shape: { type: "circle" }, class: ink },
+      { x: 0, y: 2, shape: { type: "square" }, class: slate },
+      { x: 0, y: 3, shape: { type: "quarter", turns: 1 }, class: ink },
+      { x: 0, y: 4, shape: { type: "circle" }, class: red },
+      { x: 1, y: 4, shape: { type: "quarter", turns: 0 }, class: pale },
+      { x: 2, y: 4, shape: { type: "square" }, class: ink },
+      { x: 3, y: 4, shape: { type: "quarter", turns: 3 }, class: red },
+    ],
+  },
 ];
 ---
 
-<!-- A grid of 4 x 5 tiles, with the picture in the 3 x 4 at the top right -->
-<div class="relative aspect-4/5 w-56 shrink-0 sm:w-64 lg:w-80 xl:w-104">
-  <svg
-    viewBox="0 0 800 1000"
-    class="absolute inset-0 size-full"
-    aria-hidden="true"
-  >
-    <g stroke="none">
-      {tiles.map(tile => (
-        <Tile {...tile} />
-      ))}
-    </g>
-  </svg>
+<!-- In both frames, the picture covers 3 x 4 tiles -->
+<div class="relative aspect-square w-70 max-w-full shrink-0 sm:w-80 lg:aspect-4/5 xl:w-104">
+  {frames.map(({ viewBox, class: className, tiles }) => (
+    <svg
+      viewBox={viewBox}
+      class:list={["absolute inset-0 size-full", className]}
+      aria-hidden="true"
+    >
+      <g stroke="none">
+        {tiles.map(tile => (
+          <Tile {...tile} />
+        ))}
+      </g>
+    </svg>
+  ))}
   <Image
     src={portrait}
     alt={config.site.author}
@@ -42,6 +73,6 @@ const tiles: ComponentProps<typeof Tile>[] = [
     sizes="(min-width: 1280px) 312px, (min-width: 1024px) 240px, 192px"
     loading="eager"
     fetchpriority="high"
-    class="absolute top-0 left-1/4 h-4/5 w-3/4 rounded-xl rounded-tr-[3.5rem] object-cover object-[50%_20%] sm:rounded-tr-[4rem] lg:rounded-[20px] lg:rounded-tr-[5rem] xl:rounded-tr-[6.5rem]"
+    class="absolute top-0 left-1/5 h-4/5 w-3/5 rounded-xl rounded-t-[3.5rem] object-cover object-[50%_20%] sm:rounded-t-[4rem] lg:left-1/4 lg:w-3/4 lg:rounded-[20px] lg:rounded-tr-[5rem] xl:rounded-tr-[6.5rem]"
   />
 </div>
