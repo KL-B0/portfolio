@@ -6,6 +6,11 @@ export default {
     projectsLabel: "Naviga alla sezione Progetti",
     scrollTop: "Scorri in cima alla pagina",
   },
+  journey: {
+    show: "Scegli cosa mostrare nel percorso",
+    work: "Lavoro",
+    education: "Formazione",
+  },
   project: {
     back: "Torna indietro",
     more: "Guarda il progetto su:",
