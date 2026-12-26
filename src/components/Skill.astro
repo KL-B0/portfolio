@@ -12,10 +12,7 @@ type Props = {
 const { id, name, icon: Icon, items } = Astro.props;
 ---
 
-<div
-  class="flex h-min max-w-sm flex-col rounded-xl bg-card shadow-xl sm:mb-0"
-  transition:persist
->
+<div class="flex h-min max-w-sm flex-col rounded-xl bg-card shadow-xl sm:mb-0">
   <div
     id={"skill-toggle-" + id}
     data-skill={id}
