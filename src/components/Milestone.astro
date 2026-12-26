@@ -14,16 +14,16 @@ const { kind, title, location, date } = Astro.props;
 const KindIcon = kind === "work" ? IconBriefcase : IconGraduationCap;
 ---
 
-<div class="bg-card flex max-w-(--breakpoint-xl) flex-col gap-3 rounded-xl p-4 shadow-xl">
-  <h3 class="text-foreground mb-1 text-center text-lg font-bold sm:text-xl">
+<div class="surface flex flex-col gap-2 p-4 sm:p-5">
+  <h3 class="text-foreground mb-1 text-lg leading-snug font-semibold sm:text-xl">
     {title}
   </h3>
-  <div class="flex flex-row items-center gap-2">
-    <KindIcon class="text-muted h-6 w-5 shrink-0 sm:w-8" />
+  <div class="flex flex-row items-center gap-2.5">
+    <KindIcon class="text-muted size-5 shrink-0" />
     <p class="text-muted sm:text-lg">{location}</p>
   </div>
-  <div class="flex flex-row items-center gap-2">
-    <IconCalendarDays class="text-muted h-6 w-5 shrink-0 sm:w-8" />
+  <div class="flex flex-row items-center gap-2.5">
+    <IconCalendarDays class="text-muted size-5 shrink-0" />
     <p class="text-muted sm:text-lg">{date}</p>
   </div>
 </div>

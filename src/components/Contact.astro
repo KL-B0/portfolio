@@ -1,0 +1,116 @@
+---
+import type { ComponentProps } from "astro/types";
+import IconLinkedin from "@/assets/icons/socials/linkedin.svg";
+import IconMail from "@/assets/icons/socials/mail.svg";
+import Tile from "@/components/Tile.astro";
+import config from "@/config";
+import { useTranslations } from "@/i18n";
+import { DENIM, NAVY, RED, SKY, WHITE } from "@/utils/generateCover";
+
+type Props = {
+  title: string;
+};
+
+const { title } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+
+const linkedin = config.socials.find(({ name }) => name === "linkedin")!.url;
+
+const links = [
+  {
+    href: `mailto:${config.site.mail}`,
+    label: t.contact.email,
+    icon: IconMail,
+    primary: true,
+  },
+  {
+    href: linkedin,
+    label: "LinkedIn",
+    icon: IconLinkedin,
+    primary: false,
+  },
+];
+
+// 3 x 3 tiles, in the colors of the project covers
+const stamp: ComponentProps<typeof Tile>[] = [
+  { x: 0, y: 0, shape: { type: "quarter", turns: 2 }, fill: RED },
+  { x: 1, y: 0, shape: { type: "circle" }, fill: WHITE },
+  { x: 2, y: 0, shape: { type: "quarter", turns: 3 }, fill: DENIM },
+  { x: 0, y: 1, shape: { type: "circle" }, fill: DENIM },
+  { x: 1, y: 1, shape: { type: "square" }, fill: RED },
+  { x: 2, y: 1, shape: { type: "quarter", turns: 1 }, fill: SKY },
+  { x: 0, y: 2, shape: { type: "square" }, fill: WHITE },
+  { x: 1, y: 2, shape: { type: "quarter", turns: 0 }, fill: DENIM },
+  { x: 2, y: 2, shape: { type: "circle" }, fill: RED },
+];
+---
+
+<!--
+  A postcard: the message on the left, the stamp and the links on the right,
+  written on the address lines. On phones, the links become two buttons.
+-->
+<section class="mt-18 w-full lg:mt-28 lg:max-w-2xl">
+  <div class="surface relative grid rounded-[20px] p-5 sm:grid-cols-[1fr_1.15fr] sm:p-0">
+    <div class="flex flex-col justify-between gap-6 max-sm:pr-26 sm:p-8">
+      <h2 class="text-foreground text-2xl leading-snug font-medium text-pretty italic sm:text-[1.75rem]">
+        {title}
+      </h2>
+      <p class="text-muted hidden text-xl italic sm:block">Lorenzo</p>
+    </div>
+
+    <div class="sm:border-foreground/15 flex flex-col sm:my-8 sm:border-l sm:px-8">
+      <div
+        class="absolute top-5 right-5 drop-shadow-[0_1px_1.5px_rgb(0_0_0/0.35)] sm:relative sm:inset-auto sm:self-end"
+        aria-hidden="true"
+      >
+        {/* The postmark */}
+        <svg
+          viewBox="0 0 150 80"
+          class="stroke-muted pointer-events-none absolute top-1/4 right-3/5 z-10 hidden w-36 opacity-60 sm:block"
+          fill="none"
+          stroke-width="1.75"
+        >
+          <circle cx="110" cy="40" r="35" />
+          <circle cx="110" cy="40" r="25" />
+          {[22, 34, 46, 58].map(y => (
+            <path d={`M0 ${y}q9-8 18 0t18 0t18 0t18 0`} />
+          ))}
+        </svg>
+        <div class="stamp relative w-20 bg-white p-2 sm:w-26">
+          <svg viewBox="0 0 600 600" class="block w-full">
+            <g stroke="none">
+              <rect width="600" height="600" fill={NAVY}></rect>
+              {stamp.map(tile => (
+                <Tile {...tile} />
+              ))}
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-1 sm:gap-1">
+        {links.map(({ href, label, icon: Icon, primary }) => (
+          <li>
+            <a
+              href={href}
+              target={primary ? undefined : "_blank"}
+              rel={primary ? undefined : "noopener noreferrer"}
+              class:list={[
+                "max-sm:button max-sm:px-2 max-sm:shadow-none max-sm:whitespace-nowrap sm:hover:text-accent-text sm:border-foreground/25 sm:flex sm:min-h-12 sm:items-center sm:gap-3 sm:rounded-none sm:duration-75 sm:border-b sm:text-lg sm:text-foreground",
+                primary
+                  ? "max-sm:bg-accent max-sm:text-accent-foreground"
+                  : "max-sm:bg-background max-sm:text-foreground",
+              ]}
+            >
+              <Icon
+                class="size-6 shrink-0 stroke-current hover:stroke-current sm:size-5"
+                aria-hidden="true"
+              />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

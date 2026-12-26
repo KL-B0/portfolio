@@ -40,6 +40,31 @@
   @apply outline-accent rounded-md outline-offset-1 focus-visible:no-underline focus-visible:outline-4;
 }
 
+/* Every raised element: same corners, shadow and, on dark, a thin outline */
+@utility surface {
+  @apply bg-card rounded-xl shadow-xl dark:ring-1 dark:ring-white/10;
+}
+
+/* Every button-like link, primary or not */
+@utility button {
+  @apply flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-5 py-2 text-lg font-semibold shadow-xl duration-300 ease-in-out hover:scale-105 motion-reduce:transform-none;
+}
+
+/* Perforated edges, cut out of the element */
+@utility stamp {
+  --hole: 0.25rem;
+  mask:
+    radial-gradient(circle, #000 0 0) center / calc(100% - 2 * var(--hole))
+      calc(100% - 2 * var(--hole)) no-repeat,
+    radial-gradient(
+        circle,
+        #0000 calc(var(--hole) * 0.8),
+        #000 calc(var(--hole) * 0.85)
+      )
+      calc(var(--hole) * -1.5) calc(var(--hole) * -1.5) / calc(var(--hole) * 3)
+      calc(var(--hole) * 3) round;
+}
+
 @utility milestone-dot {
   @apply bg-accent inline-block h-4 w-4 translate-y-5 rounded-md;
 }
