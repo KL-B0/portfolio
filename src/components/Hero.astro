@@ -22,9 +22,9 @@ const { greeting, role } = Astro.props;
       <h1 class="text-foreground text-4xl font-semibold text-balance sm:text-5xl xl:text-6xl">
         {config.site.author}
       </h1>
-      <p class="text-foreground mt-3 text-xl sm:text-2xl">{role}</p>
+      <p class="text-muted mt-3 text-xl sm:text-2xl">{role}</p>
     </div>
-    <p class="text-foreground text-pretty sm:text-lg/relaxed">
+    <p class="text-muted text-pretty sm:text-lg/relaxed">
       <slot />
     </p>
     <ContactLinks class="mt-2 sm:justify-center lg:justify-start" />

@@ -8,6 +8,8 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-card: var(--card);
   --color-border: var(--border);
+  --color-denim: var(--denim);
+  --color-sky: var(--sky);
   /* Width from which the project cards show the image beside the text */
   --container-wide: 37rem;
   --font-app: var(--font-ibm-plex-serif);
@@ -17,26 +19,33 @@
 
 /* Light theme values */
 :root {
-  --background: #dcdfe5;
-  --foreground: #23272f;
-  --accent: #e62e3d;
+  --background: #eaeff8;
+  --foreground: #18223d;
+  --accent: #d62b3f;
   /* Accent for text, readable on both the background and the cards */
-  --accent-text: #e62e3d;
-  --accent-foreground: #f6f7f9;
-  --muted: #4a515d;
-  --card: #f6f7f9;
+  --accent-text: #c41f34;
+  --accent-foreground: #ffffff;
+  /* Dimmer than the foreground, for paragraphs and secondary details */
+  --muted: #4a577a;
+  --card: #fbfcff;
   --border: #ffffff0d;
+  /* Blues of the decorative shapes */
+  --denim: #5d7dc0;
+  --sky: #bccbea;
 }
 
 /* Dark theme values, following the system preference */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #191c22;
-    --foreground: #f6f7f9;
-    --accent: #cc3340;
-    --accent-foreground: #23272f;
-    --muted: #b9bec8;
-    --card: #23272f;
+    --background: #111728;
+    --foreground: #e3e9f6;
+    --accent: #d03346;
+    --accent-text: #f5737f;
+    --accent-foreground: #ffffff;
+    --muted: #a2aeca;
+    --card: #1b2440;
     --border: #ffffff0d;
+    --denim: #5d7dc0;
+    --sky: #2f4070;
   }
 }

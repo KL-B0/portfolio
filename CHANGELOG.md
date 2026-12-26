@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgrade Tailwindcss to v4
 - Align the project structure with AstroPaper v7
 - Follow the system preference for the light and dark themes
+- Update the light and dark palettes, with a dimmer color for secondary text
+- Color-correct the portrait to match the palette
 - Redesign the project card, with a cover generated for each project
 - Refocus the skills on AI, Knowledge Management, ICT Engineering and DevOps
 - Serve the IBM Plex Serif font from the website instead of Google Fonts

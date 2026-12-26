@@ -49,8 +49,8 @@ export async function generateOgImage({
   const svg = await satori(
     el("div", {
       style: {
-        background: "#191c22",
-        color: "#f6f7f9",
+        background: "#111728",
+        color: "#e3e9f6",
         width: "100%",
         height: "100%",
         display: "flex",
@@ -66,7 +66,7 @@ export async function generateOgImage({
           viewBox: "0 0 32 32",
           children: el("path", {
             d: "m6 0c-3.3137 0-6 2.6863-6 6v20c0 3.3137 2.6863 6 6 6h20c3.3137 0 6-2.6863 6-6v-20c0-3.3137-2.6863-6-6-6zm1.996 6h5.4997l-1.4963 15.002h12.999l-0.49897 4.9982h-18.499z",
-            fill: "#cc3340",
+            fill: "#d03346",
           }),
         }),
         el("p", {

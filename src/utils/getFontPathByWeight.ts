@@ -11,12 +11,9 @@ export function getFontPathByWeight(
   const style = options?.style ?? "normal";
   const format = options?.format ?? "truetype";
 
-  for (const font of fonts) {
-    if (font.weight === String(weight) && font.style === style) {
-      const src = font.src.find(file => file.format === format) ?? font.src[0];
-      if (src) return src.url;
-    }
-  }
-
-  return undefined;
+  // Each format can have its own entry, so check them all before giving up
+  return fonts
+    .filter(font => font.weight === String(weight) && font.style === style)
+    .flatMap(font => font.src)
+    .find(file => file.format === format)?.url;
 }

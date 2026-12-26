@@ -21,6 +21,10 @@ export default defineConfig({
     defaultLocale: "en",
     locales: ["en", "it"],
   },
+  image: {
+    // Adds the `colorGrade` property to the Image component
+    service: { entrypoint: "./src/utils/imageService.ts" },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
