@@ -1,0 +1,51 @@
+---
+import type { SvgComponent } from "astro/types";
+import Section from "./Section.astro";
+
+type Props = {
+  title: string;
+  skills: {
+    name: string;
+    icon: SvgComponent;
+    items: string[];
+  }[];
+};
+
+const { title, skills } = Astro.props;
+---
+
+<!--
+  The selected radio button decides which items show, so no script is needed.
+  The items come after every field, in a row of their own.
+-->
+<Section title={title} shape={{ type: "square" }}>
+  <fieldset class="surface grid grid-cols-2 gap-1 p-2 sm:grid-cols-3 lg:grid-cols-6 lg:gap-2 lg:p-4">
+    <legend class="sr-only">{title}</legend>
+    {skills.map(({ name, icon: Icon, items }, index) => (
+      <div class="group contents">
+        <label class="text-foreground has-checked:bg-selected outline-link relative flex cursor-pointer flex-col items-center gap-2 rounded-lg px-2 py-3.5 text-center leading-snug font-medium duration-100 has-checked:text-white has-focus-visible:outline-4 lg:gap-3 lg:py-6 lg:text-lg/snug">
+          <input
+            type="radio"
+            name="skills"
+            value={name}
+            checked={index === 0}
+            autocomplete="off"
+            class="sr-only"
+          />
+          <Icon
+            class="size-6 stroke-current hover:stroke-current lg:size-8"
+            aria-hidden="true"
+          />
+          <span class="flex flex-1 items-center">{name}</span>
+        </label>
+        <ul class="text-muted order-1 col-span-full hidden flex-wrap justify-center px-3 pt-3 pb-3 group-has-checked:flex lg:pt-5 lg:text-lg">
+          {items.map(item => (
+            <li class="not-last:after:mx-2 not-last:after:content-['·']">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </fieldset>
+</Section>

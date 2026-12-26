@@ -11,7 +11,7 @@ import Footer from "@/components/Footer.astro";
 import ScrollUp from "@/components/ScrollUp.astro";
 import Section from "@/components/Section.astro";
 import Hero from "@/components/Hero.astro";
-import Skill from "@/components/Skill.astro";
+import Skills from "@/components/Skills.astro";
 import Journey from "@/components/Journey.astro";
 import ProjectList from "@/components/ProjectList.astro";
 import Contact from "@/components/Contact.astro";
@@ -89,64 +89,59 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
         },
       ]}
     />
-    <Section title="Competenze" shape={{ type: "square" }}>
-      <div class="mx-auto grid items-start gap-4 sm:grid-cols-2 lg:max-w-2xl">
-        <Skill
-          id="artificial_intelligence"
-          name="Intelligenza Artificiale"
-          icon={IconBrainCircuit}
-          items={[
+    <Skills
+      title="Competenze"
+      skills={[
+        {
+          name: "Intelligenza Artificiale",
+          icon: IconBrainCircuit,
+          items: [
             "Python",
             "PyTorch",
             "Hugging Face Transformers",
             "LLM (Gemma, Llama)",
             "scikit-learn",
-          ]}
-        />
-        <Skill
-          id="knowledge_management"
-          name="Gestione della Conoscenza"
-          icon={IconWaypoints}
-          items={["RDF & OWL 2", "SPARQL", "Protégé", "SQL"]}
-        />
-        <Skill
-          id="ict_engineering"
-          name="Ingegneria ICT"
-          icon={IconWorkflow}
-          items={["BPMN", "Camunda", "API REST"]}
-        />
-        <Skill
-          id="software_development"
-          name="Sviluppo Software"
-          icon={IconCodeXml}
-          items={[
+          ],
+        },
+        {
+          name: "Gestione della Conoscenza",
+          icon: IconWaypoints,
+          items: ["RDF & OWL 2", "SPARQL", "Protégé", "SQL"],
+        },
+        {
+          name: "Ingegneria ICT",
+          icon: IconWorkflow,
+          items: ["BPMN", "Camunda", "API REST"],
+        },
+        {
+          name: "Sviluppo Software",
+          icon: IconCodeXml,
+          items: [
             "Python & Django",
             "Java & Spring",
             "PostgreSQL",
             "TypeScript & JavaScript",
             "HTML & CSS",
-          ]}
-        />
-        <Skill
-          id="dev_ops"
-          name="DevOps"
-          icon={IconContainer}
-          items={["CI/CD", "Linux", "Docker", "Git", "GitHub & GitLab"]}
-        />
-        <Skill
-          id="management"
-          name="Management"
-          icon={IconUsers}
-          items={[
+          ],
+        },
+        {
+          name: "DevOps",
+          icon: IconContainer,
+          items: ["CI/CD", "Linux", "Docker", "Git", "GitHub & GitLab"],
+        },
+        {
+          name: "Management",
+          icon: IconUsers,
+          items: [
             "Project Management",
             "Agile & Scrum",
             "Innovazione",
             "Finanza",
             "Strategia",
-          ]}
-        />
-      </div>
-    </Section>
+          ],
+        },
+      ]}
+    />
     <Section title="Progetti in evidenza" shape={{ type: "circle" }}>
       <ProjectList projects={featuredProjects} />
       <div class="mt-10 flex justify-center lg:mt-14">
