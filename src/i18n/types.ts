@@ -18,6 +18,8 @@ export interface UIStrings {
   project: {
     back: string;
     more: string;
+    /** Hint that the card opens the project page */
+    details: string;
     /** Short name of the website link */
     websiteName: string;
     website: string;

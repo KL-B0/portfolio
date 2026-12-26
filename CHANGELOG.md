@@ -19,7 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Put the journey in a panel on desktop, aligned with the titles
 - Replace the skill cards with a panel that shows one field at a time, usable with the keyboard
 - Make the email link of the postcard a button on desktop
-- Redesign the project card, with a cover generated for each project
+- Redesign the project card, with a drawing for each project
+- Highlight the newest project, with the others in pairs below it
 - Refocus the skills on AI, Knowledge Management, ICT Engineering and DevOps
 - Serve the IBM Plex Serif font from the website instead of Google Fonts
 - Show the navigation items directly in the mobile header
