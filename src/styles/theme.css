@@ -1,36 +1,34 @@
-/* Token registering for Tailwind v4 TODO setup font */
+/* Register design tokens for Tailwind v4 */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
-  --color-muted: var(--muted);
+  --color-accent-foreground: var(--accent-foreground);
   --color-card: var(--card);
-  --color-card-muted: var(--card-muted);
   --color-border: var(--border);
+  --font-app: var(--font-ibm-plex-serif);
+  --grid-template-columns-journey: max-content 1fr;
+  --grid-template-columns-journey-md: 1fr max-content 1fr;
 }
 
-/* Light theme */
+/* Light theme values */
 :root {
-  color-scheme: light dark;
-
   --background: #dcdfe5;
   --foreground: #23272f;
   --accent: #e62e3d;
-  --muted: #000000;
+  --accent-foreground: #f6f7f9;
   --card: #f6f7f9;
-  --card-muted: #f6f7f9;
   --border: #ffffff0d;
 }
 
-/* Dark theme */
+/* Dark theme values, following the system preference */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #191c22;
     --foreground: #f6f7f9;
     --accent: #cc3340;
-    --muted: #000000;
+    --accent-foreground: #23272f;
     --card: #23272f;
-    --card-muted: #23272f;
     --border: #ffffff0d;
   }
 }

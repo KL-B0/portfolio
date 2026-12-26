@@ -1,0 +1,16 @@
+import type { UIStrings } from "../types";
+
+export default {
+  nav: {
+    projects: "Progetti",
+    projectsLabel: "Naviga alla sezione Progetti",
+    scrollTop: "Scorri in cima alla pagina",
+  },
+  project: {
+    back: "Torna indietro",
+    more: "Guarda il progetto su:",
+    website: "Apri la pagina web del progetto",
+    gitlab: "Apri la pagina GitLab del progetto",
+    github: "Apri la pagina GitHub del progetto",
+  },
+} satisfies UIStrings;

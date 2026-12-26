@@ -1,28 +1,23 @@
 ---
-import Project from "@/layouts/Project.astro";
-import { getCollection, type CollectionEntry } from "astro:content";
-
-export interface Props {
-  project: CollectionEntry<"projects">;
-}
+import type { CollectionEntry } from "astro:content";
+import ProjectLayout from "@/layouts/ProjectLayout.astro";
+import { getProjectSlug } from "@/utils/getProjectPaths";
+import { getSortedProjects } from "@/utils/getSortedProjects";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("projects", ({ id }) =>
-    id.startsWith("it/")
-  );
+  const projects = await getSortedProjects("it");
 
-  const paths = projects.map(project => {
-    const [lang, ...slug] = project.slug.split("/");
-    return {
-      params: { lang, slug: slug.join("/") || undefined },
-      props: { project },
-    };
-  });
-
-  return [...paths];
+  return projects.map(project => ({
+    params: { slug: getProjectSlug(project.id) },
+    props: { project },
+  }));
 }
+
+type Props = {
+  project: CollectionEntry<"projects">;
+};
 
 const { project } = Astro.props;
 ---
 
-<Project project={project} />
+<ProjectLayout project={project} />

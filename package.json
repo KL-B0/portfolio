@@ -16,22 +16,21 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@tailwindcss/vite": "^4.3.2",
-    "astro": "^7.3.5",
-    "astro-icon": "^1.2.0",
-    "satori": "^0.33.5",
-    "tailwindcss": "^4.3.3"
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@iconify-json/lucide": "^1.2.128",
+    "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.20",
-    "@typescript-eslint/parser": "^8.71.0",
-    "eslint": "^10.11.0",
-    "eslint-plugin-astro": "^3.2.1",
-    "prettier": "3.9.9",
-    "prettier-plugin-astro": "1.1.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "0.8.1",
     "typescript": "^6.0.3"
   }

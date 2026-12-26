@@ -1,0 +1,120 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+import IconCalendarDays from "@/assets/icons/IconCalendarDays.svg";
+import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
+import IconLink from "@/assets/icons/IconLink.svg";
+import IconGithub from "@/assets/icons/socials/github.svg";
+import IconGitlab from "@/assets/icons/socials/gitlab.svg";
+import Layout from "./Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import ScrollUp from "@/components/ScrollUp.astro";
+import SocialButton from "@/components/SocialButton.astro";
+import { useTranslations } from "@/i18n";
+import { getProjectUrl } from "@/utils/getProjectPaths";
+import config from "@/config";
+
+type Props = {
+  project: CollectionEntry<"projects">;
+};
+
+const { project } = Astro.props;
+
+const {
+  title,
+  description,
+  tags,
+  releaseDate,
+  websiteLink,
+  gitlabLink,
+  githubLink,
+  ogImage: initOgImage,
+  canonicalURL,
+} = project.data;
+
+const { Content } = await render(project);
+
+const ogImageUrl =
+  typeof initOgImage === "string" ? initOgImage : initOgImage?.src;
+const ogImage = new URL(
+  // TODO adjust for italian
+  ogImageUrl ??
+    `${getProjectUrl(project.id, "en").replace(/\/+$/, "")}/index.png`,
+  Astro.url.origin
+).href;
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<Layout
+  title={`${title} | ${config.site.title}`}
+  description={description}
+  ogImage={ogImage}
+  canonicalURL={canonicalURL}
+  publicationDate={releaseDate}
+>
+  <Header />
+  <div class="mx-auto flex w-full max-w-3xl justify-start px-2">
+    <button
+      class="focus-outline mt-8 mb-2 flex hover:opacity-75"
+      onclick="(() => (history.length === 1) ? window.location = '/' : history.back())()"
+    >
+      <IconChevronLeft class="size-6" />
+      <span>{t.project.back}</span>
+    </button>
+  </div>
+  <main
+    id="main-content"
+    class="mx-auto w-full max-w-3xl flex-1 flex-col px-4 pb-12"
+  >
+    <div class="flex flex-col items-center gap-4">
+      <h1 class="text-accent text-center text-3xl font-semibold">{title}</h1>
+      <ul class="flex flex-row gap-4 text-sm">
+        {tags.map(tag => (
+          <li class="bg-card text-foreground rounded-xl px-3 py-1 text-sm sm:text-base">
+            {tag}
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-row items-center gap-2">
+        <IconCalendarDays class="text-foreground h-6 w-5 sm:w-8" />
+        <p class="text-foreground text-base sm:text-lg">
+          {releaseDate.getFullYear()}
+        </p>
+      </div>
+    </div>
+    <article id="article" class="prose app-prose mx-auto mt-8 max-w-3xl">
+      <Content />
+    </article>
+    {(websiteLink || gitlabLink || githubLink) && (
+      <div class="mt-8 flex flex-col items-center gap-3">
+        <p class="text-foreground text-base sm:text-lg">{t.project.more}</p>
+        <div class="flex flex-row gap-4">
+          {websiteLink && (
+            <SocialButton
+              href={websiteLink}
+              ariaLabel={t.project.website}
+              icon={IconLink}
+            />
+          )}
+          {githubLink && (
+            <SocialButton
+              href={githubLink}
+              ariaLabel={t.project.github}
+              icon={IconGithub}
+            />
+          )}
+          {gitlabLink && (
+            <SocialButton
+              href={gitlabLink}
+              ariaLabel={t.project.gitlab}
+              icon={IconGitlab}
+            />
+          )}
+        </div>
+      </div>
+    )}
+  </main>
+  <Footer />
+  <ScrollUp />
+</Layout>

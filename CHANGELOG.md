@@ -11,10 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Upgrade Astro to v7
 - Upgrade Tailwindcss to v4
+- Align the project structure with AstroPaper v7
+- Follow the system preference for the light and dark themes
+- Serve the IBM Plex Serif font from the website instead of Google Fonts
 
 ### Removed
 
 - Theme selector
+- React, Astro Icon and resvg-js dependencies
 
 ## [2.1.3] - 2024-10-06
 

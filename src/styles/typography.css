@@ -1,51 +1,81 @@
 @plugin "@tailwindcss/typography";
 
-/* TODO Fix later */
+/* Overrides of the default Tailwind Typography styles, use it with `prose` */
+@utility app-prose {
+  h1,
+  h2,
+  h3,
+  h4,
+  th {
+    @apply text-foreground mb-3;
+  }
 
-@layer base {
-  /* == Prose sections == */
-  .prose {
-    @apply prose-headings:!mb-3 prose-headings:! 
-    prose-h3:italic prose-p:! prose-a:!
-    prose-a:!decoration-dashed prose-a:underline-offset-8
-    prose-blockquote:!border-l-skin-accent prose-blockquote:border-opacity-50
-    prose-blockquote:opacity-80 prose-figcaption:!
-    prose-figcaption:opacity-70 prose-strong:!
-    prose-code:rounded
-    
-    prose-code:bg-opacity-75 
-    prose-code:p-1 prose-code:before:!content-none 
-    prose-code:after:!content-none prose-ol:!
-    prose-ul:overflow-x-clip 
-    prose-ul:! prose-table:
-    prose-th:border prose-th:border-skin-line
-    prose-td:border prose-td:border-skin-line 
-    prose-img:!my-2 prose-img:mx-auto 
-    prose-img:border-2 prose-img:border-skin-line 
-    prose-hr:!border-skin-line prose-p:sm:text-lg prose-li:sm:text-lg;
+  h3 {
+    @apply italic;
   }
-  .prose a {
-    @apply break-words
+
+  p,
+  strong,
+  ol,
+  ul,
+  figcaption,
+  table {
+    @apply text-foreground;
   }
-  .prose thead th:first-child,
+
+  p,
+  li {
+    @apply sm:text-lg;
+  }
+
+  a {
+    @apply text-foreground hover:text-accent wrap-break-word decoration-dashed underline-offset-8;
+  }
+
+  ul {
+    @apply overflow-x-clip;
+  }
+
+  li {
+    @apply marker:text-accent;
+  }
+
+  hr {
+    @apply border-border;
+  }
+
+  img {
+    @apply border-border mx-auto my-2 border-2;
+  }
+
+  figcaption {
+    @apply opacity-70;
+  }
+
+  th,
+  td {
+    @apply border-border border;
+  }
+
+  thead th:first-child,
   tbody td:first-child,
   tfoot td:first-child {
     padding-left: 0.5714286em;
   }
-  .prose details {
-    @apply inline-block cursor-pointer select-none ;
+
+  code {
+    @apply bg-card rounded p-1 before:content-none after:content-none;
   }
-  .prose summary {
+
+  blockquote {
+    @apply border-l-accent opacity-80;
+  }
+
+  details {
+    @apply text-foreground inline-block cursor-pointer select-none;
+  }
+
+  summary {
     @apply focus-outline;
-  }
-
-  /* == Scrollbar == */
-  html {
-    overflow-y: scroll;
-  }
-
-  /* width */
-  ::-webkit-scrollbar {
-    @apply w-3;
   }
 }

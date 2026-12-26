@@ -1,47 +1,52 @@
 ---
-import { Icon } from "astro-icon/components";
+import type { SvgComponent } from "astro/types";
+import IconChevronDown from "@/assets/icons/IconChevronDown.svg";
 
-export interface Props {
+type Props = {
   id: string;
   name: string;
-  icon: string;
+  icon: SvgComponent;
   items: string[];
-}
+};
 
-const { id, name, icon, items } = Astro.props;
+const { id, name, icon: Icon, items } = Astro.props;
 ---
 
 <div
-  class="flex h-min max-w-sm flex-col rounded-xl  shadow-xl sm:mb-0"
+  class="flex h-min max-w-sm flex-col rounded-xl bg-card shadow-xl sm:mb-0"
   transition:persist
 >
   <div
     id={"skill-toggle-" + id}
+    data-skill={id}
     class="flex w-full cursor-pointer flex-row items-center gap-3 p-4"
   >
-    <Icon slot="icon" class="" name={icon} />
-    <p class="text-center text-lg  sm:text-xl">{name}</p>
-    <Icon
+    <Icon class="text-foreground size-6" />
+    <p class="text-center text-lg text-foreground sm:text-xl">{name}</p>
+    <IconChevronDown
       id={"skill-arrow-" + id}
-      slot="arrow"
-      class="ml-auto  duration-100"
-      name="lucide:chevron-down"
+      class="ml-auto size-6 text-foreground duration-100"
     />
   </div>
   <div id={"skill-items-" + id} class="hidden px-12 pb-4">
-    <ul class="list-disc text-lg  sm:text-xl">
-      {items.map(item => <li class="">{item}</li>)}
+    <ul class="list-disc text-lg text-foreground sm:text-xl">
+      {items.map(item => (
+        <li>{item}</li>
+      ))}
     </ul>
   </div>
 </div>
 
-<script define:vars={{ id }}>
-  const toggle = document.getElementById(`skill-toggle-${id}`);
-  const arrow = document.getElementById(`skill-arrow-${id}`);
-  const items = document.getElementById(`skill-items-${id}`);
+<script>
+  // Delegated, so it also covers cards added by view transitions
+  document.addEventListener("click", event => {
+    const toggle = (event.target as Element).closest("[data-skill]");
+    const id = toggle?.getAttribute("data-skill");
+    if (!id) return;
 
-  toggle?.addEventListener("click", () => {
-    items?.classList.toggle("hidden");
-    arrow?.classList.toggle("rotate-180");
+    document.getElementById(`skill-items-${id}`)?.classList.toggle("hidden");
+    document
+      .getElementById(`skill-arrow-${id}`)
+      ?.classList.toggle("rotate-180");
   });
 </script>

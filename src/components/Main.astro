@@ -1,0 +1,17 @@
+---
+type Props = {
+  pageTitle: string;
+  pageDescription?: string;
+};
+
+const { pageTitle, pageDescription } = Astro.props;
+---
+
+<main
+  id="main-content"
+  class="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-4 pb-4"
+>
+  <h2 class="text-center text-2xl font-semibold sm:text-3xl">{pageTitle}</h2>
+  <p class="mt-2 mb-6 text-center text-lg sm:text-xl">{pageDescription}</p>
+  <slot />
+</main>

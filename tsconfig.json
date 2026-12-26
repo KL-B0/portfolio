@@ -1,11 +1,11 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "public/pagefind"],
+  "exclude": ["dist"],
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
-      "@/config": ["./src/config"]
+      "@/portfolio.config": ["./portfolio.config"]
     }
   }
 }

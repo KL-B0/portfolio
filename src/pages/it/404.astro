@@ -1,24 +1,30 @@
 ---
-import { SITE } from "@/config";
-import Base from "@/layouts/Base.astro";
+import IconFileQuestion from "@/assets/icons/IconFileQuestion.svg";
+import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import { Icon } from "astro-icon/components";
-
-import { getRelativeLocaleUrl } from "astro:i18n";
 import LinkButton from "@/components/LinkButton.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import config from "@/config";
 ---
 
-<Base title={`404 Non Trovato | ${SITE.title}`}>
+<Layout title={`404 Non Trovato | ${config.site.title}`}>
   <Header />
-  <main id="main-content">
-    <div class="not-found-wrapper">
-      <Icon
-        class="mb-4 h-16 w-16  sm:mb-6 sm:h-20 sm:w-20"
-        name="lucide:file-question"
-      />
-      <h1 aria-label="404 Non Trovato">Qualcosa è andato storto</h1>
-      <p>La pagina che stai cercando non esiste</p>
+  <main
+    id="main-content"
+    class="mx-auto flex max-w-3xl flex-1 flex-col items-center justify-center sm:max-w-6xl"
+  >
+    <div class="mb-14 flex flex-col items-center justify-center">
+      <IconFileQuestion class="text-accent mb-4 size-16 sm:mb-6 sm:size-20" />
+      <h1
+        class="text-foreground mb-4 text-center text-3xl font-semibold sm:mb-6 sm:text-5xl"
+        aria-label="404 Non Trovato"
+      >
+        Qualcosa è andato storto
+      </h1>
+      <p class="text-foreground mb-4 text-center text-lg sm:mb-6 sm:text-left sm:text-xl">
+        La pagina che stai cercando non esiste
+      </p>
       <LinkButton
         text="Torna alla home"
         href={getRelativeLocaleUrl("it", "")}
@@ -26,26 +32,6 @@ import LinkButton from "@/components/LinkButton.astro";
       />
     </div>
   </main>
-</Base>
 
-<Footer />
-
-<style>
-  @reference "tailwindcss";
-
-  #main-content {
-    @apply mx-auto flex max-w-3xl flex-1 flex-col items-center justify-center sm:max-w-6xl;
-  }
-  .not-found-wrapper {
-    @apply mb-14 flex flex-col items-center justify-center;
-  }
-  .not-found-wrapper h1 {
-    @apply mb-4 text-center text-3xl font-semibold  sm:mb-6 sm:text-5xl;
-  }
-  .not-found-wrapper a {
-    @apply mt-5 flex flex-col gap-3 rounded-xl  px-4 py-2 shadow-xl duration-300 ease-in-out hover:scale-110 sm:mt-8;
-  }
-  .not-found-wrapper p {
-    @apply mb-4 text-center text-lg  sm:mb-6 sm:text-left sm:text-xl;
-  }
-</style>
+  <Footer />
+</Layout>

@@ -1,14 +1,12 @@
-import { defineConfig } from "astro/config";
-import icon from "astro-icon";
-
-import tailwindcss from "@tailwindcss/vite"
+import { defineConfig, fontProviders } from "astro/config";
+import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import config from "./portfolio.config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://lorenzocapalbo.com", // TODO Move to variable
+  site: config.site.url,
   integrations: [
-    icon(),
     sitemap({
       i18n: {
         defaultLocale: "en",
@@ -23,8 +21,19 @@ export default defineConfig({
     defaultLocale: "en",
     locales: ["en", "it"],
   },
-  // scopedStyleStrategy: "where",
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
   },
+  fonts: [
+    {
+      name: "IBM Plex Serif",
+      cssVariable: "--font-ibm-plex-serif",
+      provider: fontProviders.google(),
+      fallbacks: ["serif"],
+      weights: [300, 400, 500, 600, 700],
+      styles: ["normal", "italic"],
+      // Browsers use woff2, the social images need ttf
+      formats: ["woff2", "ttf"],
+    },
+  ],
 });

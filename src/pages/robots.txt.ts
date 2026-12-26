@@ -1,17 +1,14 @@
-import { SITE } from "@/config";
 import type { APIRoute } from "astro";
 
-const robotsTxt = `
+const getRobotsTxt = (sitemapURL: URL) =>
+  `
 User-agent: *
 Allow: /
 
-Sitemap: ${new URL("sitemap-index.xml", SITE.website).href}
+Sitemap: ${sitemapURL.href}
 `.trim();
 
-export const GET: APIRoute = () => {
-  return new Response(robotsTxt, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-    },
+export const GET: APIRoute = ({ site }) =>
+  new Response(getRobotsTxt(new URL("sitemap-index.xml", site)), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
-};

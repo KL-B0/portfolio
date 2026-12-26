@@ -1,37 +1,49 @@
 @import "tailwindcss";
 @import "./theme.css";
+@import "./typography.css";
 
 @layer base {
-  * {
-    @apply border-border outline-accent/75;
-    scrollbar-width: auto;
-    scrollbar-color: var(--color-muted) transparent;
+  html {
+    overflow-y: scroll;
   }
 
-  a,
-  button,
-  #main-content {
-    @apply outline-accent outline-offset-1 focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-dashed;
+  a {
+    @apply focus-outline;
   }
 
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  svg {
+    stroke: var(--color-foreground);
+    transition-duration: 75ms;
+  }
+  svg:hover {
+    stroke: var(--color-accent);
+  }
+
+  /* ===== Scrollbar ===== */
+  ::-webkit-scrollbar {
+    @apply w-3;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-card;
+  }
 }
 
-@utility max-w-app {
-  @apply max-w-3xl;
+@utility focus-outline {
+  @apply outline-accent rounded-md outline-offset-1 focus-visible:no-underline focus-visible:outline-4;
 }
 
-@utility app-layout {
-  @apply max-w-app mx-auto w-full px-4;
+@utility milestone-dot {
+  @apply bg-accent inline-block h-4 w-4 translate-y-5 rounded-md;
 }
 
-@utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
-}
-
-:target {
-  scroll-margin-block: 1rem;
+@utility milestone-bar {
+  @apply bg-card block h-full w-1 translate-x-1.5 translate-y-3.5;
 }
