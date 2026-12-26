@@ -12,18 +12,29 @@ type Props = {
 };
 
 const { title, skills } = Astro.props;
+
+// Corners that follow the shapes of the portrait: quarter, circle and square
+const badges = [
+  "rounded-xl rounded-tl-[1.75rem]",
+  "rounded-full",
+  "rounded-xl",
+  "rounded-xl rounded-br-[1.75rem]",
+  "rounded-full",
+  "rounded-xl rounded-tr-[1.75rem]",
+];
 ---
 
 <!--
   The selected radio button decides which items show, so no script is needed.
-  The items come after every field, in a row of their own.
+  The items come after every field, in a tray which on desktop is joined to the
+  selected one. The empty side columns keep it away from the tray corners.
 -->
 <Section title={title} shape={{ type: "square" }}>
-  <fieldset class="surface grid grid-cols-2 gap-1 p-2 sm:grid-cols-3 lg:grid-cols-6 lg:gap-2 lg:p-4">
+  <fieldset class="surface grid grid-cols-3 p-2 lg:grid-cols-[1rem_repeat(6,1fr)_1rem] lg:p-4">
     <legend class="sr-only">{title}</legend>
     {skills.map(({ name, icon: Icon, items }, index) => (
       <div class="group contents">
-        <label class="text-foreground has-checked:bg-selected outline-link relative flex cursor-pointer flex-col items-center gap-2 rounded-lg px-2 py-3.5 text-center leading-snug font-medium duration-100 has-checked:text-white has-focus-visible:outline-4 lg:gap-3 lg:py-6 lg:text-lg/snug">
+        <label class="text-muted group-first-of-type:lg:col-start-2 hover:text-foreground has-checked:bg-background has-checked:text-foreground outline-link relative flex cursor-pointer flex-col items-center gap-2.5 rounded-xl px-1 py-3 text-center text-sm leading-tight font-medium duration-150 has-focus-visible:outline-4 lg:gap-3 lg:rounded-b-none lg:pt-5 lg:pb-4 lg:text-lg/snug">
           <input
             type="radio"
             name="skills"
@@ -32,15 +43,22 @@ const { title, skills } = Astro.props;
             autocomplete="off"
             class="sr-only"
           />
-          <Icon
-            class="size-6 stroke-current hover:stroke-current lg:size-8"
-            aria-hidden="true"
-          />
+          <span
+            class:list={[
+              "bg-sky/45 text-foreground group-has-checked:bg-selected flex size-12 items-center justify-center duration-150 group-has-checked:text-white lg:size-15",
+              badges[index % badges.length],
+            ]}
+          >
+            <Icon
+              class="size-6 stroke-current hover:stroke-current lg:size-7"
+              aria-hidden="true"
+            />
+          </span>
           <span class="flex flex-1 items-center">{name}</span>
         </label>
-        <ul class="text-muted order-1 col-span-full hidden flex-wrap justify-center px-3 pt-3 pb-3 group-has-checked:flex lg:pt-5 lg:text-lg">
+        <ul class="bg-background order-1 col-span-full mt-2 hidden min-h-40 flex-wrap content-center justify-center gap-1.5 rounded-xl px-2 py-3 group-has-checked:flex lg:mt-0 lg:min-h-24 lg:gap-3">
           {items.map(item => (
-            <li class="not-last:after:mx-2 not-last:after:content-['·']">
+            <li class="bg-card text-foreground rounded-lg px-2.5 py-1 text-[0.9375rem] shadow-sm lg:px-4 lg:py-2 lg:text-lg dark:ring-1 dark:ring-white/10">
               {item}
             </li>
           ))}
