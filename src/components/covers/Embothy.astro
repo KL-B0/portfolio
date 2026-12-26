@@ -1,0 +1,26 @@
+---
+// The five characters of the minigame, sitting at the table with the player
+const characters = [
+  { x: 170, y: 330, head: "var(--ink)", body: "var(--blue)" },
+  { x: 385, y: 300, head: "var(--blue)", body: "var(--paper)" },
+  { x: 600, y: 330, head: "var(--paper)", body: "var(--ink)" },
+  { x: 815, y: 300, head: "var(--ink)", body: "var(--paper)" },
+  { x: 1030, y: 330, head: "var(--blue)", body: "var(--ink)" },
+];
+---
+
+{characters.map(({ x, y, head, body }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r="62" fill={head} />
+    <path d="M-100 180A100 100 0 0 1 100 180V260H-100Z" fill={body} />
+  </g>
+))}
+<!-- The table reaches past the drawing, up to the edges of the cover -->
+<rect x="-400" y="545" width="2000" height="600" fill="var(--table)"></rect>
+<path
+  d="M700 60H840A60 60 0 0 1 840 180H640V120A60 60 0 0 1 700 60Z"
+  fill="var(--bubble)"
+></path>
+{[710, 770, 830].map(x => (
+  <circle cx={x} cy="120" r="13" fill="var(--bubble-text)" />
+))}

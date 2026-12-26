@@ -1,23 +1,21 @@
-/** Drawing size, with the same 12:7 ratio as the project card image */
-export const COVER_WIDTH = 1200;
-export const COVER_HEIGHT = 700;
-
 const TILE = 200;
-const COLUMNS = COVER_WIDTH / TILE;
-/** The last row is cut in half by the bottom edge */
-const ROWS = Math.ceil(COVER_HEIGHT / TILE);
+/** Enough tiles to fill the 1400 x 820 cover, the last row is cut */
+const COLUMNS = 7;
+const ROWS = Math.ceil(820 / TILE);
 
 export const NAVY = "#18223d";
 export const RED = "#d62b3f";
-const PINK = "#f3a3a4";
 export const DENIM = "#5d7dc0";
 export const SKY = "#bccbea";
 export const WHITE = "#eef3fc";
 
-const PALETTES = [
-  { background: NAVY, tiles: [RED, SKY, DENIM, RED] },
-  { background: RED, tiles: [NAVY, WHITE, PINK, NAVY] },
-  { background: DENIM, tiles: [NAVY, SKY, RED, SKY] },
+type Tone = "light" | "medium" | "deep";
+
+/** Colors of the ProjectCover component, which adapt to the theme */
+const PALETTES: { tone: Tone; tiles: string[] }[] = [
+  { tone: "light", tiles: ["var(--blue)", "var(--paper)", "var(--table)"] },
+  { tone: "medium", tiles: ["var(--text)", "var(--pale)", "var(--paper)"] },
+  { tone: "deep", tiles: ["var(--blue)", "var(--pale)", "var(--paper)"] },
 ];
 
 /** Changing it redraws every cover */
@@ -28,7 +26,7 @@ export type Shape =
 
 type Tile = Shape & { x: number; y: number; color: string };
 
-export type Cover = { background: string; tiles: Tile[] };
+export type Cover = { tone: Tone; tiles: Tile[] };
 
 /** FNV-1a, turns the text into a 32 bit seed */
 function hash(text: string): number {
@@ -56,18 +54,19 @@ function pick<T>(items: T[], random: () => number): T {
 
 function pickShape(random: () => number): Shape | undefined {
   const chance = random();
-  if (chance < 0.5) return { type: "quarter", turns: Math.floor(random() * 4) };
-  if (chance < 0.68) return { type: "circle" };
-  if (chance < 0.84) return { type: "square" };
-  if (chance < 0.92) return { type: "dot" };
-  // The remaining tiles show the background
+  if (chance < 0.25)
+    return { type: "quarter", turns: Math.floor(random() * 4) };
+  if (chance < 0.35) return { type: "circle" };
+  if (chance < 0.45) return { type: "square" };
+  if (chance < 0.5) return { type: "dot" };
+  // Half of the tiles show the background, to keep the cover quiet
   return undefined;
 }
 
-/** Draws the cover of a project: the same slug always gives the same cover. */
+/** Draws the cover of a project without a drawing: the same slug always gives the same cover. */
 export function generateCover(slug: string): Cover {
   const random = createRandom(hash(slug + SALT));
-  const { background, tiles: colors } = pick(PALETTES, random);
+  const { tone, tiles: colors } = pick(PALETTES, random);
 
   const tiles: Tile[] = [];
   let lastColor: string | undefined;
@@ -85,5 +84,5 @@ export function generateCover(slug: string): Cover {
     }
   }
 
-  return { background, tiles };
+  return { tone, tiles };
 }

@@ -17,6 +17,7 @@ export default {
   project: {
     back: "Torna indietro",
     more: "Guarda il progetto su:",
+    details: "Dettagli",
     websiteName: "Sito web",
     website: "Apri la pagina web del progetto",
     github: "Apri la pagina GitHub del progetto",

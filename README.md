@@ -54,9 +54,12 @@ The layout follows [AstroPaper](https://github.com/satnaing/astro-paper).
 
 ## Project covers
 
-Each project card shows a cover generated from the name of its file.
+The newest project comes first and has the largest cover.
+
+Drawings live in `src/components/covers/` and are linked to the name of the project file in `ProjectCover.astro`.
+Projects without a drawing show a quiet pattern generated from that name.
 Set `cover` in the front matter to show an image instead, such as a screenshot.
-Images are cropped to a 12:7 ratio, starting from the top left corner.
+Images are cropped to a 12:7 ratio on the first project and 2:1 on the others, starting from the top left corner.
 
 ```yaml
 cover: ../../../assets/projects/embothy.png
