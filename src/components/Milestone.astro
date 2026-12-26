@@ -1,14 +1,17 @@
 ---
 import IconCalendarDays from "@/assets/icons/IconCalendarDays.svg";
-import IconMapPin from "@/assets/icons/IconMapPin.svg";
+import IconGraduationCap from "@/assets/icons/IconGraduationCap.svg";
+import IconBriefcase from "@/assets/icons/IconBriefcase.svg";
 
-type Props = {
+export type Props = {
+  kind: "education" | "work";
   title: string;
   location: string;
   date: string;
 };
 
-const { title, location, date } = Astro.props;
+const { kind, title, location, date } = Astro.props;
+const KindIcon = kind === "work" ? IconBriefcase : IconGraduationCap;
 ---
 
 <div class="bg-card flex max-w-(--breakpoint-xl) flex-col gap-3 rounded-xl p-4 shadow-xl">
@@ -16,7 +19,7 @@ const { title, location, date } = Astro.props;
     {title}
   </h3>
   <div class="flex flex-row items-center gap-2">
-    <IconMapPin class="text-foreground h-6 w-5 sm:w-8" />
+    <KindIcon class="text-foreground h-6 w-5 sm:w-8" />
     <p class="text-foreground sm:text-lg">{location}</p>
   </div>
   <div class="flex flex-row items-center gap-2">

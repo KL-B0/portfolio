@@ -12,8 +12,7 @@ import ScrollUp from "@/components/ScrollUp.astro";
 import Section from "@/components/Section.astro";
 import SocialsDesktop from "@/components/SocialsDesktop.astro";
 import Skill from "@/components/Skill.astro";
-import LeftMilestone from "@/components/milestone/LeftMilestone.astro";
-import RightMilestone from "@/components/milestone/RightMilestone.astro";
+import Journey from "@/components/Journey.astro";
 import ProjectList from "@/components/ProjectList.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -106,34 +105,40 @@ const featuredProjects = projects.filter(({ data }) => data.featured);
       </div>
     </Section>
     <Section title="Percorso">
-      <div class="grid w-full max-w-xs grid-cols-journey gap-4 xl:max-w-2xl xl:grid-cols-journey-md">
-        <LeftMilestone
-          title="Tecnico Informatico"
-          location="ITT Ettore Molinari"
-          date="2017 - 2019"
-        />
-        <RightMilestone
-          title="Studente d'Interscambio"
-          location="Danimarca"
-          date="2019 - 2020"
-        />
-        <LeftMilestone
-          title="Tecnico Informatico"
-          location="ITT Ettore Molinari"
-          date="2020 - 2021"
-        />
-        <RightMilestone
-          title="Dottore I.A."
-          location="Università di Pavia"
-          date="2021 - 2024"
-        />
-        <LeftMilestone
-          title="Ingegnere Gestionale"
-          location="Politecnico di Milano"
-          date="2024 - adesso"
-          last
-        />
-      </div>
+      <Journey
+        milestones={[
+          {
+            kind: "education",
+            title: "Tecnico Informatico",
+            location: "ITT Ettore Molinari",
+            date: "2017 - 2019",
+          },
+          {
+            kind: "education",
+            title: "Studente d'Interscambio",
+            location: "Danimarca",
+            date: "2019 - 2020",
+          },
+          {
+            kind: "education",
+            title: "Tecnico Informatico",
+            location: "ITT Ettore Molinari",
+            date: "2020 - 2021",
+          },
+          {
+            kind: "education",
+            title: "Dottore I.A.",
+            location: "Università di Pavia",
+            date: "2021 - 2024",
+          },
+          {
+            kind: "education",
+            title: "Ingegnere Gestionale",
+            location: "Politecnico di Milano",
+            date: "2024 - adesso",
+          },
+        ]}
+      />
     </Section>
     <Section title="Progetti in evidenza">
       <!-- Slightly wider than the other sections, to give room to the images -->

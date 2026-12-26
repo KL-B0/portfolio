@@ -1,0 +1,31 @@
+---
+import type { ComponentProps } from "astro/types";
+import Milestone from "./Milestone.astro";
+
+type Props = {
+  /** From the oldest to the most recent */
+  milestones: ComponentProps<typeof Milestone>[];
+};
+
+const { milestones } = Astro.props;
+---
+
+<ol class="grid w-full max-w-xs grid-cols-journey gap-4 xl:max-w-2xl xl:grid-cols-journey-md">
+  {milestones.map((milestone, index) => (
+    <li class="col-span-full grid grid-cols-subgrid">
+      <div class="row-start-1 xl:col-start-2">
+        <span class="milestone-dot" />
+        {index < milestones.length - 1 && <span class="milestone-bar" />}
+      </div>
+      {/* On desktop, cards alternate between the two sides of the line */}
+      <div
+        class:list={[
+          "row-start-1",
+          index % 2 === 0 ? "xl:col-start-1" : "xl:col-start-3",
+        ]}
+      >
+        <Milestone {...milestone} />
+      </div>
+    </li>
+  ))}
+</ol>
