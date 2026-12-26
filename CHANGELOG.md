@@ -16,10 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Redesign the project card, with a cover generated for each project
 - Refocus the skills on AI, Knowledge Management, ICT Engineering and DevOps
 - Serve the IBM Plex Serif font from the website instead of Google Fonts
+- Show the navigation items directly in the mobile header
 
 ### Removed
 
 - Theme selector
+- Mobile menu
 - React, Astro Icon and resvg-js dependencies
 - Game Dev skills
 
