@@ -15,12 +15,13 @@ export function getStaticPaths() {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 export const GET: APIRoute<Props> = async ({ props: { size, isApple } }) => {
-  // iOS shows transparent areas in black, so its icons need a background
+  // iOS shows transparent areas in black, so its icons need a background.
+  // It also rounds the corners more than the logo does, which hides them.
   const background = `<rect width="100" height="100" fill="#eaeff8" />`;
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100">
       ${isApple ? background : ""}
-      <path d="${logoPath}" fill="#d62b3f" ${isApple ? `transform="translate(20 20) scale(0.6)"` : ""} />
+      <path d="${logoPath}" fill="#d62b3f" />
     </svg>`;
 
   const png = await sharp(Buffer.from(svg)).png().toBuffer();
