@@ -21,7 +21,7 @@
     transition-duration: 75ms;
   }
   svg:hover {
-    stroke: var(--color-accent);
+    stroke: var(--color-link);
   }
 
   /* ===== Scrollbar ===== */
@@ -37,7 +37,7 @@
 }
 
 @utility focus-outline {
-  @apply outline-accent rounded-md outline-offset-1 focus-visible:no-underline focus-visible:outline-4;
+  @apply outline-link rounded-md outline-offset-1 focus-visible:no-underline focus-visible:outline-4;
 }
 
 /* Every raised element: same corners, shadow and, on dark, a thin outline */

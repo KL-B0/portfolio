@@ -33,12 +33,12 @@ const links = [
 
 // 3 x 3 tiles, in the colors of the project covers
 const stamp: ComponentProps<typeof Tile>[] = [
-  { x: 0, y: 0, shape: { type: "quarter", turns: 2 }, fill: RED },
+  { x: 0, y: 0, shape: { type: "quarter", turns: 2 }, fill: SKY },
   { x: 1, y: 0, shape: { type: "circle" }, fill: WHITE },
   { x: 2, y: 0, shape: { type: "quarter", turns: 3 }, fill: DENIM },
   { x: 0, y: 1, shape: { type: "circle" }, fill: DENIM },
-  { x: 1, y: 1, shape: { type: "square" }, fill: RED },
-  { x: 2, y: 1, shape: { type: "quarter", turns: 1 }, fill: SKY },
+  { x: 1, y: 1, shape: { type: "square" }, fill: SKY },
+  { x: 2, y: 1, shape: { type: "quarter", turns: 1 }, fill: WHITE },
   { x: 0, y: 2, shape: { type: "square" }, fill: WHITE },
   { x: 1, y: 2, shape: { type: "quarter", turns: 0 }, fill: DENIM },
   { x: 2, y: 2, shape: { type: "circle" }, fill: RED },
@@ -47,7 +47,7 @@ const stamp: ComponentProps<typeof Tile>[] = [
 
 <!--
   A postcard: the message on the left, the stamp and the links on the right,
-  written on the address lines. On phones, the links become two buttons.
+  with LinkedIn on an address line. On phones, both links are buttons.
 -->
 <section class="mt-18 w-full lg:mt-28 lg:max-w-2xl">
   <div class="surface relative grid rounded-[20px] p-5 sm:grid-cols-[1fr_1.15fr] sm:p-0">
@@ -88,7 +88,7 @@ const stamp: ComponentProps<typeof Tile>[] = [
         </div>
       </div>
 
-      <ul class="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-1 sm:gap-1">
+      <ul class="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-1 sm:gap-2">
         {links.map(({ href, label, icon: Icon, primary }) => (
           <li>
             <a
@@ -96,10 +96,9 @@ const stamp: ComponentProps<typeof Tile>[] = [
               target={primary ? undefined : "_blank"}
               rel={primary ? undefined : "noopener noreferrer"}
               class:list={[
-                "max-sm:button max-sm:px-2 max-sm:shadow-none max-sm:whitespace-nowrap sm:hover:text-accent-text sm:border-foreground/25 sm:flex sm:min-h-12 sm:items-center sm:gap-3 sm:rounded-none sm:duration-75 sm:border-b sm:text-lg sm:text-foreground",
                 primary
-                  ? "max-sm:bg-accent max-sm:text-accent-foreground"
-                  : "max-sm:bg-background max-sm:text-foreground",
+                  ? "button bg-accent text-accent-foreground max-sm:px-2 max-sm:shadow-none whitespace-nowrap sm:shadow-lg"
+                  : "max-sm:button max-sm:px-2 max-sm:shadow-none max-sm:bg-background text-foreground sm:hover:text-link sm:border-foreground/25 sm:flex sm:min-h-12 sm:items-center sm:gap-3 sm:rounded-none sm:border-b sm:px-1 sm:text-lg",
               ]}
             >
               <Icon

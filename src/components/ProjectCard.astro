@@ -39,7 +39,7 @@ const linkClass =
   Wide: the image on the left, with the description overlapping it.
 -->
 <div class="@container h-full">
-  <article class="group has-[h3_a:focus-visible]:outline-accent @max-wide:bg-card relative outline-offset-4 @max-wide:flex @max-wide:h-full @max-wide:flex-col has-[h3_a:focus-visible]:outline-4 @max-wide:rounded-[20px] @max-wide:p-2 @max-wide:shadow-xl @wide:flex @wide:items-center @wide:rounded-xl @wide:outline-offset-8 dark:@max-wide:ring-1 dark:@max-wide:ring-white/10">
+  <article class="group has-[h3_a:focus-visible]:outline-link @max-wide:bg-card relative outline-offset-4 @max-wide:flex @max-wide:h-full @max-wide:flex-col has-[h3_a:focus-visible]:outline-4 @max-wide:rounded-[20px] @max-wide:p-2 @max-wide:shadow-xl @wide:flex @wide:items-center @wide:rounded-xl @wide:outline-offset-8 dark:@max-wide:ring-1 dark:@max-wide:ring-white/10">
     <div
       class:list={[
         "relative overflow-hidden rounded-xl after:absolute after:inset-0 after:rounded-xl @wide:w-[56%] @wide:shrink-0 dark:@max-wide:after:inset-ring dark:@max-wide:after:inset-ring-white/10",
@@ -68,7 +68,7 @@ const linkClass =
         <h3 class="text-[1.625rem] leading-tight font-semibold text-balance wrap-anywhere @wide:text-right @wide:text-3xl @5xl:text-[2.5rem]">
           <a
             href={getProjectUrl(id, locale)}
-            class="text-foreground group-hover:text-accent-text decoration-2 underline-offset-6 outline-none group-hover:underline after:absolute after:inset-0 after:z-20 focus-visible:outline-none"
+            class="text-foreground group-hover:text-link decoration-2 underline-offset-6 outline-none group-hover:underline after:absolute after:inset-0 after:z-20 focus-visible:outline-none"
           >
             {title}
           </a>

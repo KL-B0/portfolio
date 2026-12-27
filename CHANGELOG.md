@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Follow the system preference for the light and dark themes
 - Update the light and dark palettes, with a dimmer color for secondary text
 - Color-correct the portrait to match the palette
+- Keep red for the email buttons, the logo and a few small shapes, with blue for everything else
+- Put the journey in a panel on desktop, aligned with the titles
+- Replace the skill cards with a row of round shapes, where the selected field opens to show its tools, usable with the keyboard
+- Make the email link of the postcard a button on desktop
 - Redesign the project card, with a drawing for each project
 - Highlight the newest project, with the others in pairs below it
 - Refocus the skills on AI, Knowledge Management, ICT Engineering and DevOps
