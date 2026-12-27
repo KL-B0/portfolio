@@ -15,14 +15,14 @@ const { title, skills } = Astro.props;
 ---
 
 <!--
-  One round shape for each field: stacked bars, or a row on wide screens. The selected
+  One round card for each field: stacked bars, or a grid on desktop. The selected
   one opens to show its items. Radio buttons select it, so no script is needed.
 -->
 <Section title={title} shape={{ type: "square" }}>
-  <fieldset class="flex flex-col gap-1.5 xl:h-56 xl:flex-row xl:gap-2">
+  <fieldset class="grid gap-1.5 lg:auto-rows-[13rem] xl:auto-rows-[12rem] lg:grid-cols-3 lg:gap-4">
     <legend class="sr-only">{title}</legend>
     {skills.map(({ name, icon: Icon, items }, index) => (
-      <label class="group bg-sky/50 hover:bg-sky text-foreground has-checked:bg-selected outline-link relative flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-[1.75rem] px-5 transition-all duration-300 has-checked:cursor-default has-checked:text-white has-focus-visible:outline-4 has-focus-visible:outline-offset-2 motion-reduce:transition-none xl:flex-[1_1_0] xl:flex-row xl:rounded-[4rem] xl:px-0 xl:has-checked:flex-[4.6_1_0]">
+      <label class="group bg-sky/50 hover:bg-sky text-foreground has-checked:bg-selected outline-link relative flex cursor-pointer flex-col justify-center overflow-hidden rounded-[1.75rem] px-5 duration-300 has-checked:cursor-default has-checked:text-white has-focus-visible:outline-4 has-focus-visible:outline-offset-2 lg:rounded-[2.5rem] lg:px-6 xl:px-8">
         <input
           type="radio"
           name="skills"
@@ -31,25 +31,15 @@ const { title, skills } = Astro.props;
           autocomplete="off"
           class="sr-only"
         />
-        <span class="flex items-center gap-3 py-3.5 text-lg font-medium xl:absolute xl:inset-0 xl:flex-col xl:justify-center xl:px-1.5 xl:py-0 xl:text-center xl:text-[0.9375rem]/tight xl:group-has-checked:hidden">
+        <span class="flex items-center gap-3 py-3.5 text-lg font-medium lg:py-0 lg:font-semibold xl:text-[1.375rem]">
           <Icon
-            class="size-6 shrink-0 stroke-current hover:stroke-current xl:size-8"
+            class="size-6 shrink-0 stroke-current hover:stroke-current xl:size-7"
             aria-hidden="true"
           />
           {name}
         </span>
-        {/* Fixed width in the row, so the text doesn't rewrap while opening */}
-        <span class="hidden pb-5 group-has-checked:block xl:w-[31.5rem] xl:shrink-0 xl:self-center xl:pb-0 xl:pl-12">
-          <span class="mb-3 hidden items-center gap-3 text-3xl font-semibold xl:flex">
-            <Icon
-              class="size-8 shrink-0 stroke-current hover:stroke-current"
-              aria-hidden="true"
-            />
-            {name}
-          </span>
-          <span class="block text-pretty xl:text-xl/relaxed">
-            {items.join(", ")}
-          </span>
+        <span class="hidden pb-5 text-pretty group-has-checked:block lg:pt-3 lg:pb-0 xl:text-lg">
+          {items.join(", ")}
         </span>
       </label>
     ))}
