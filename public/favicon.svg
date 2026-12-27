@@ -1,5 +1,20 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-<svg width="128" height="128" version="1.1" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
- <path transform="scale(4)" d="m6 0c-3.3137 0-6 2.6863-6 6v20c0 3.3137 2.6863 6 6 6h20c3.3137 0 6-2.6863 6-6v-20c0-3.3137-2.6863-6-6-6zm1.996 6h5.4997l-1.4963 15.002h12.999l-0.49897 4.9982h-18.499z" fill="#e62e3d" stroke-width=".90885"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 100 100">
+  <style>
+    .l {
+      fill: #18223d;
+    }
+    .c {
+      fill: #d62b3f;
+    }
+    @media (prefers-color-scheme: dark) {
+      .l {
+        fill: #e3e9f6;
+      }
+      .c {
+        fill: #d03346;
+      }
+    }
+  </style>
+  <path class="l" d="M0 0H20V50A30 30 0 0 0 50 80H100V100H50A50 50 0 0 1 0 50Z" />
+  <path class="c" d="M98.5 24A34 34 0 1 0 98.5 44H77.18A15 15 0 1 1 77.18 24Z" />
 </svg>

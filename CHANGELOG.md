@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Replace the logo with an L nested around a round C, also in the browser icons and social images
+- Generate the PNG browser icons during the build
 - Upgrade Astro to v7
 - Upgrade Tailwindcss to v4
 - Align the project structure with AstroPaper v7
