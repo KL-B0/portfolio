@@ -38,6 +38,36 @@ const socialImageURL = new URL(ogImage, Astro.url.origin).href;
 <html lang={language ?? site.lang} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
+
+    <!--
+      Opens the homepage in the language chosen with the switch or, without a
+      choice, in the one preferred by the browser. Links to other pages keep
+      their language. Runs first, to avoid showing the English page.
+    -->
+    {Astro.url.pathname === "/" && <script is:inline>
+      (() => {
+        // Only on a full page load coming from outside the website
+        const isInternal =
+          document.referrer &&
+          new URL(document.referrer).origin === location.origin;
+        if (document.readyState !== "loading" || isInternal) return;
+
+        let language;
+        try {
+          language = localStorage.getItem("language");
+        } catch {
+          // Storage can be blocked by the browser
+        }
+        language ??= navigator.languages
+          .map(tag => tag.slice(0, 2).toLowerCase())
+          .find(code => code === "en" || code === "it");
+
+        if (language === "it") {
+          location.replace(`/it/${location.search}${location.hash}`);
+        }
+      })();
+    </script>}
+
     <meta name="viewport" content="width=device-width" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
     <meta name="generator" content={Astro.generator} />
