@@ -12,36 +12,44 @@ type Props = {
 };
 
 const { title, skills } = Astro.props;
+
+const half = Math.ceil(skills.length / 2);
+const columns = [skills.slice(0, half), skills.slice(half)];
 ---
 
 <!--
-  One round card for each field: stacked bars, or a grid on desktop. The selected
-  one opens to show its items. Radio buttons select it, so no script is needed.
+  One slim bar for each field, in two columns on desktop. The selected one opens
+  to show its items. Radio buttons select it, so no script is needed.
+  On desktop the height is fixed: the bars share the space left by the open one.
 -->
 <Section title={title} shape={{ type: "square" }}>
-  <fieldset class="grid gap-1.5 lg:auto-rows-[13rem] xl:auto-rows-[12rem] lg:grid-cols-3 lg:gap-4">
+  <fieldset class="grid gap-1.5 lg:h-64 lg:grid-cols-2 lg:gap-2">
     <legend class="sr-only">{title}</legend>
-    {skills.map(({ name, icon: Icon, items }, index) => (
-      <label class="group bg-sky/50 hover:bg-sky text-foreground has-checked:bg-selected outline-link relative flex cursor-pointer flex-col justify-center overflow-hidden rounded-[1.75rem] px-5 duration-300 has-checked:cursor-default has-checked:text-white has-focus-visible:outline-4 has-focus-visible:outline-offset-2 lg:rounded-[2.5rem] lg:px-6 xl:px-8">
-        <input
-          type="radio"
-          name="skills"
-          value={name}
-          checked={index === 0}
-          autocomplete="off"
-          class="sr-only"
-        />
-        <span class="flex items-center gap-3 py-3.5 text-lg font-medium lg:py-0 lg:font-semibold xl:text-[1.375rem]">
-          <Icon
-            class="size-6 shrink-0 stroke-current hover:stroke-current xl:size-7"
-            aria-hidden="true"
-          />
-          {name}
-        </span>
-        <span class="hidden pb-5 text-pretty group-has-checked:block lg:pt-3 lg:pb-0 xl:text-lg">
-          {items.join(", ")}
-        </span>
-      </label>
+    {columns.map((column, columnIndex) => (
+      <div class="flex flex-col gap-1.5 lg:gap-2">
+        {column.map(({ name, icon: Icon, items }, index) => (
+          <label class="group bg-sky/50 hover:bg-sky text-foreground has-checked:bg-selected outline-link relative flex cursor-pointer flex-col justify-center overflow-hidden rounded-[1.75rem] px-5 transition-all duration-300 has-checked:cursor-default has-checked:text-white has-focus-visible:z-10 has-focus-visible:outline-4 has-focus-visible:outline-offset-2 motion-reduce:transition-none lg:flex-[1_1_0] lg:px-6 lg:has-checked:flex-[0_0_7.75rem]">
+            <input
+              type="radio"
+              name="skills"
+              value={name}
+              checked={columnIndex === 0 && index === 0}
+              autocomplete="off"
+              class="sr-only"
+            />
+            <span class="flex items-center gap-3 py-3.5 text-lg font-medium lg:py-0">
+              <Icon
+                class="size-6 shrink-0 stroke-current hover:stroke-current"
+                aria-hidden="true"
+              />
+              {name}
+            </span>
+            <span class="hidden pb-5 text-pretty group-has-checked:block lg:pt-2 lg:pb-0">
+              {items.join(", ")}
+            </span>
+          </label>
+        ))}
+      </div>
     ))}
   </fieldset>
 </Section>
