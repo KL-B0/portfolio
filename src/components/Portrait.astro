@@ -19,41 +19,72 @@ type Frame = {
   tiles: ComponentProps<typeof Tile>[];
 };
 
-// The two red shapes stay inside the rows, away from their ends and corner
+// One arrangement for each theme and screen width. Narrow screens have 5 x 5
+// tiles, on the left and below a centered picture. Wide ones have 4 x 5.
+// The red shapes stay inside the rows, away from their ends and corner.
 const frames: Frame[] = [
-  // Narrow screens: 5 x 5 tiles, on the left and below a centered picture
+  // Light, narrow
   {
     viewBox: "0 0 1000 1000",
-    class: "lg:hidden",
+    class: "lg:hidden dark:hidden",
     tiles: [
-      { x: 0, y: 2, shape: { type: "quarter", turns: 2 }, class: sky },
-      { x: 0, y: 3, shape: { type: "circle" }, class: red },
+      { x: 0, y: 2, shape: { type: "quarter", turns: 2 }, class: denim },
+      { x: 0, y: 3, shape: { type: "square" }, class: red },
       { x: 0, y: 4, shape: { type: "quarter", turns: 1 }, class: ink },
       { x: 1, y: 4, shape: { type: "circle" }, class: denim },
       { x: 2, y: 4, shape: { type: "quarter", turns: 0 }, class: sky },
       { x: 3, y: 4, shape: { type: "square" }, class: red },
-      { x: 4, y: 4, shape: { type: "quarter", turns: 3 }, class: denim },
+      { x: 4, y: 4, shape: { type: "quarter", turns: 3 }, class: ink },
     ],
   },
-  // Wide screens: 4 x 5 tiles, on the left and below the picture
+  // Light, wide
   {
     viewBox: "0 0 800 1000",
-    class: "hidden lg:block",
+    class: "hidden lg:block dark:lg:hidden",
+    tiles: [
+      { x: 0, y: 0, shape: { type: "quarter", turns: 2 }, class: denim },
+      { x: 0, y: 1, shape: { type: "square" }, class: ink },
+      { x: 0, y: 2, shape: { type: "circle" }, class: red },
+      { x: 0, y: 3, shape: { type: "quarter", turns: 1 }, class: sky },
+      { x: 0, y: 4, shape: { type: "square" }, class: ink },
+      { x: 1, y: 4, shape: { type: "quarter", turns: 0 }, class: denim },
+      { x: 2, y: 4, shape: { type: "circle" }, class: red },
+      { x: 3, y: 4, shape: { type: "quarter", turns: 3 }, class: ink },
+    ],
+  },
+  // Dark, narrow
+  {
+    viewBox: "0 0 1000 1000",
+    class: "hidden dark:block dark:lg:hidden",
+    tiles: [
+      { x: 0, y: 2, shape: { type: "quarter", turns: 2 }, class: denim },
+      { x: 0, y: 3, shape: { type: "circle" }, class: red },
+      { x: 0, y: 4, shape: { type: "quarter", turns: 1 }, class: sky },
+      { x: 1, y: 4, shape: { type: "square" }, class: ink },
+      { x: 2, y: 4, shape: { type: "quarter", turns: 0 }, class: denim },
+      { x: 3, y: 4, shape: { type: "circle" }, class: red },
+      { x: 4, y: 4, shape: { type: "quarter", turns: 3 }, class: ink },
+    ],
+  },
+  // Dark, wide
+  {
+    viewBox: "0 0 800 1000",
+    class: "hidden dark:lg:block",
     tiles: [
       { x: 0, y: 0, shape: { type: "quarter", turns: 2 }, class: sky },
-      { x: 0, y: 1, shape: { type: "circle" }, class: red },
-      { x: 0, y: 2, shape: { type: "square" }, class: ink },
-      { x: 0, y: 3, shape: { type: "quarter", turns: 1 }, class: denim },
-      { x: 0, y: 4, shape: { type: "circle" }, class: ink },
+      { x: 0, y: 1, shape: { type: "square" }, class: denim },
+      { x: 0, y: 2, shape: { type: "circle" }, class: red },
+      { x: 0, y: 3, shape: { type: "quarter", turns: 1 }, class: ink },
+      { x: 0, y: 4, shape: { type: "square" }, class: denim },
       { x: 1, y: 4, shape: { type: "quarter", turns: 0 }, class: sky },
-      { x: 2, y: 4, shape: { type: "square" }, class: red },
-      { x: 3, y: 4, shape: { type: "quarter", turns: 3 }, class: denim },
+      { x: 2, y: 4, shape: { type: "quarter", turns: 2 }, class: red },
+      { x: 3, y: 4, shape: { type: "circle" }, class: ink },
     ],
   },
 ];
 ---
 
-<!-- In both frames, the picture covers 3 x 4 tiles -->
+<!-- In every frame, the picture covers 3 x 4 tiles -->
 <div class="relative aspect-square w-70 max-w-full shrink-0 sm:w-80 lg:aspect-4/5 xl:w-104">
   {frames.map(({ viewBox, class: className, tiles }) => (
     <svg
