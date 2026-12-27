@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Turn the contact section into a postcard, with only email and LinkedIn
 - Describe each work experience in the journey
 - Mention the CampBus 2020 first place on the Embothy card
+- Replace the language icon with an EN / IT switch
+- Open the homepage in the language chosen with the switch, or in the one preferred by the browser
 
 ### Removed
 

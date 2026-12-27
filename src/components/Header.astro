@@ -1,6 +1,5 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconLanguages from "@/assets/icons/IconLanguages.svg";
 import IconLogo from "@/assets/icons/IconLogo.svg";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -13,6 +12,13 @@ const { activeNav } = Astro.props;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+
+// Path of the current page without its locale, e.g. `/it/projects/` → `/projects/`
+const path = locale === "en" ? Astro.url.pathname : Astro.url.pathname.slice(3);
+const languages = [
+  { code: "en", name: "English" },
+  { code: "it", name: "Italiano" },
+];
 ---
 
 <header>
@@ -51,22 +57,51 @@ const t = useTranslations(locale);
             </a>
           </li>
 
-          <!-- Locale toggler -->
-          <li class="flex items-center justify-center">
-            <a
-              href={
-                locale === "en"
-                  ? getRelativeLocaleUrl("it", Astro.url.pathname)
-                  : getRelativeLocaleUrl("en", Astro.url.pathname.slice(3))
-              }
-              aria-label="Switch language"
-              class="p-2 sm:p-1"
-            >
-              <IconLanguages class="text-foreground hover:text-link size-6 duration-75" />
-            </a>
+          <!-- Language switch: the current one in bold, the other as a link -->
+          <li class="text-muted flex items-center text-base sm:text-lg">
+            {languages.map(({ code, name }, index) => (
+              <>
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {code === locale ? (
+                  <span
+                    class="text-foreground px-1.5 py-2.5 font-bold sm:px-2 sm:py-2 uppercase"
+                    aria-current="true"
+                  >
+                    {code}
+                  </span>
+                ) : (
+                  <a
+                    href={getRelativeLocaleUrl(code, path)}
+                    hreflang={code}
+                    lang={code}
+                    data-language={code}
+                    aria-label={`${code.toUpperCase()}, ${name}`}
+                    class="hover:text-link px-1.5 py-2.5 uppercase sm:px-2 sm:py-2 duration-75"
+                  >
+                    {code}
+                  </a>
+                )}
+              </>
+            ))}
           </li>
         </ul>
       </nav>
     </div>
   </div>
 </header>
+
+<script>
+  // Remember the chosen language, read by the homepage on the next visit.
+  // Listening on the document keeps working after client-side navigation.
+  document.addEventListener("click", ({ target }) => {
+    if (!(target instanceof Element)) return;
+    const link = target.closest<HTMLElement>("a[data-language]");
+    if (!link?.dataset.language) return;
+
+    try {
+      localStorage.setItem("language", link.dataset.language);
+    } catch {
+      // Storage can be blocked by the browser
+    }
+  });
+</script>
