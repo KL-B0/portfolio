@@ -33,7 +33,7 @@ const cardFirst = index % 2 === 0;
   )}
   <svg
     viewBox="0 0 200 200"
-    class="bg-background lg:bg-card relative col-start-1 row-start-1 box-content size-6 py-1 lg:col-start-2 lg:size-7 lg:py-2"
+    class="bg-background relative col-start-1 row-start-1 box-content size-6 py-1 lg:col-start-2 lg:size-7 lg:py-2"
     aria-hidden="true"
   >
     <g stroke="none">
@@ -42,7 +42,7 @@ const cardFirst = index % 2 === 0;
   </svg>
   <div
     class:list={[
-      "surface lg:bg-background lg:shadow-none col-start-2 row-start-2 px-4 py-4 text-center lg:row-start-1 lg:py-5",
+      "surface col-start-2 row-start-2 px-4 py-4 text-center lg:row-start-1 lg:py-5",
       cardFirst ? "lg:col-start-1" : "lg:col-start-3",
     ]}
   >
