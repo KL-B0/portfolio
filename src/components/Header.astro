@@ -16,8 +16,8 @@ const t = useTranslations(locale);
 // Path of the current page without its locale, e.g. `/it/projects/` → `/projects/`
 const path = locale === "en" ? Astro.url.pathname : Astro.url.pathname.slice(3);
 const languages = [
-  { code: "it", name: "Italiano" },
   { code: "en", name: "English" },
+  { code: "it", name: "Italiano" },
 ];
 ---
 
@@ -58,13 +58,13 @@ const languages = [
           </li>
 
           <!-- Language switch: the current one in bold, the other as a link -->
-          <li class="text-muted flex items-center text-lg">
+          <li class="text-muted flex items-center text-base sm:text-lg">
             {languages.map(({ code, name }, index) => (
               <>
                 {index > 0 && <span aria-hidden="true">/</span>}
                 {code === locale ? (
                   <span
-                    class="text-foreground px-2 py-2 font-bold uppercase"
+                    class="text-foreground px-1.5 py-2.5 font-bold sm:px-2 sm:py-2 uppercase"
                     aria-current="true"
                   >
                     {code}
@@ -76,7 +76,7 @@ const languages = [
                     lang={code}
                     data-language={code}
                     aria-label={`${code.toUpperCase()}, ${name}`}
-                    class="hover:text-link px-2 py-2 uppercase duration-75"
+                    class="hover:text-link px-1.5 py-2.5 uppercase sm:px-2 sm:py-2 duration-75"
                   >
                     {code}
                   </a>
