@@ -19,19 +19,20 @@ type Frame = {
   tiles: ComponentProps<typeof Tile>[];
 };
 
+// The two red shapes stay inside the rows, away from their ends and corner
 const frames: Frame[] = [
   // Narrow screens: 5 x 5 tiles, on the left and below a centered picture
   {
     viewBox: "0 0 1000 1000",
     class: "lg:hidden",
     tiles: [
-      { x: 0, y: 2, shape: { type: "quarter", turns: 2 }, class: denim },
-      { x: 0, y: 3, shape: { type: "circle" }, class: ink },
-      { x: 0, y: 4, shape: { type: "quarter", turns: 1 }, class: sky },
-      { x: 1, y: 4, shape: { type: "square" }, class: denim },
+      { x: 0, y: 2, shape: { type: "quarter", turns: 2 }, class: sky },
+      { x: 0, y: 3, shape: { type: "circle" }, class: red },
+      { x: 0, y: 4, shape: { type: "quarter", turns: 1 }, class: ink },
+      { x: 1, y: 4, shape: { type: "circle" }, class: denim },
       { x: 2, y: 4, shape: { type: "quarter", turns: 0 }, class: sky },
-      { x: 3, y: 4, shape: { type: "circle" }, class: ink },
-      { x: 4, y: 4, shape: { type: "quarter", turns: 3 }, class: red },
+      { x: 3, y: 4, shape: { type: "square" }, class: red },
+      { x: 4, y: 4, shape: { type: "quarter", turns: 3 }, class: denim },
     ],
   },
   // Wide screens: 4 x 5 tiles, on the left and below the picture
@@ -40,13 +41,13 @@ const frames: Frame[] = [
     class: "hidden lg:block",
     tiles: [
       { x: 0, y: 0, shape: { type: "quarter", turns: 2 }, class: sky },
-      { x: 0, y: 1, shape: { type: "circle" }, class: ink },
-      { x: 0, y: 2, shape: { type: "square" }, class: denim },
-      { x: 0, y: 3, shape: { type: "quarter", turns: 1 }, class: ink },
-      { x: 0, y: 4, shape: { type: "circle" }, class: denim },
+      { x: 0, y: 1, shape: { type: "circle" }, class: red },
+      { x: 0, y: 2, shape: { type: "square" }, class: ink },
+      { x: 0, y: 3, shape: { type: "quarter", turns: 1 }, class: denim },
+      { x: 0, y: 4, shape: { type: "circle" }, class: ink },
       { x: 1, y: 4, shape: { type: "quarter", turns: 0 }, class: sky },
-      { x: 2, y: 4, shape: { type: "square" }, class: ink },
-      { x: 3, y: 4, shape: { type: "quarter", turns: 3 }, class: red },
+      { x: 2, y: 4, shape: { type: "square" }, class: red },
+      { x: 3, y: 4, shape: { type: "quarter", turns: 3 }, class: denim },
     ],
   },
 ];
