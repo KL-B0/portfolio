@@ -2,7 +2,7 @@ import { experimental_getFontFileURL, fontData } from "astro:assets";
 import satori from "satori";
 import sharp from "sharp";
 import { getFontPathByWeight } from "./getFontPathByWeight";
-import { logoPaths } from "./logo";
+import { logoPath } from "./logo";
 
 type Element = Exclude<Parameters<typeof satori>[0], string>;
 
@@ -65,16 +65,7 @@ export async function generateOgImage({
           width: 160,
           height: 160,
           viewBox: "0 0 100 100",
-          children: [
-            el("path", {
-              d: logoPaths.l,
-              fill: "#e3e9f6",
-            }),
-            el("path", {
-              d: logoPaths.c,
-              fill: "#d03346",
-            }),
-          ],
+          children: el("path", { d: logoPath, fill: "#d03346" }),
         }),
         el("p", {
           style: { fontSize: titleSize, fontWeight: 700, margin: titleMargin },
