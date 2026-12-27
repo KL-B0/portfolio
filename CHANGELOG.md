@@ -18,8 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update the light and dark palettes, with a dimmer color for secondary text
 - Color-correct the portrait to match the palette
 - Keep red for the email buttons, the logo and a few small shapes, with blue for everything else
-- Put the journey in a panel on desktop, aligned with the titles
-- Replace the skill cards with a row of round shapes, where the selected field opens to show its tools, usable with the keyboard
+- Center the journey and its switch on desktop
+- Show the tools of one skill card at a time, usable with the keyboard
 - Make the email link of the postcard a button on desktop
 - Redesign the project card, with a drawing for each project
 - Highlight the newest project, with the others in pairs below it
@@ -31,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Turn the contact section into a postcard, with only email and LinkedIn
 - Describe each work experience in the journey
 - Mention the CampBus 2020 first place on the Embothy card
+- Replace the language icon with an EN / IT switch
+- Open the homepage in the language chosen with the switch, or in the one preferred by the browser
 
 ### Removed
 
